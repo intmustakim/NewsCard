@@ -26,7 +26,27 @@ export type TemplateCategory =
   | "ইনফোগ্রাফিক"
   | "রাজনীতি"
   | "বিনোদন"
-  | "স্বাস্থ্য";
+  | "স্বাস্থ্য"
+  | "জন্মদিন"
+  | "কন্ট্রিবিউটর ও টিম"
+  | "শোক ও শ্রদ্ধাঞ্জলি"
+  | "অভিনন্দন ও সাফল্য"
+  | "জরুরি রক্তদান"
+  | "অতিথি ও স্পিকার"
+  | "ক্যাম্পাস ও ইভেন্ট"
+  | "নিয়োগ ও ভলান্টিয়ার"
+  | "জরুরি নোটিশ"
+  | "ঈদ, জুমা ও দোয়া"
+  | "জাতীয় দিবস"
+  | "আগে বনাম এখন"
+  | "আপনি জানেন কি?"
+  | "কুইজ ও পোল"
+  | "তালিকা ও বুলেট"
+  | "বই ও মুভি রিভিউ"
+  | "টুইট ও থ্রেড"
+  | "ক্রেতার রিভিউ"
+  | "অফার ও ডিসকাউন্ট"
+  | "বাজারদর ও রেট";
 
 export type CardLayoutKind =
   | "header-framed"
@@ -62,7 +82,19 @@ export type CardLayoutKind =
   | "polaroid-tilt"
   | "retro-press"
   | "cyber-hud"
-  | "story-pill-float";
+  | "story-pill-float"
+  | "dark-luxe-birthday"
+  | "dark-contributor-id"
+  | "dark-tribute-noir"
+  | "dark-congrats-trophy"
+  | "dark-blood-urgent"
+  | "dark-speaker-stage"
+  | "dark-hiring-grid"
+  | "dark-event-poster"
+  | "dark-did-you-know"
+  | "dark-quiz-poll"
+  | "dark-review-stars"
+  | "dark-offer-promo";
 
 export type BgTextureKind =
   | "clean"

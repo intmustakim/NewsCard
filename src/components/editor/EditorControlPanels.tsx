@@ -392,12 +392,22 @@ export function TextTabPanel({
         </div>
       )}
 
-      {/* Speaker Fields (for Quote / Interview Cards) */}
-      {tpl.isQuote && (
+      {/* Speaker / Person / Poll Fields (for Quote & Dark Spotlight Cards) */}
+      {(tpl.isQuote ||
+        [
+          "dark-luxe-birthday",
+          "dark-contributor-id",
+          "dark-tribute-noir",
+          "dark-congrats-trophy",
+          "dark-blood-urgent",
+          "dark-speaker-stage",
+          "dark-review-stars",
+          "dark-quiz-poll",
+        ].includes(tpl.layoutKind)) && (
         <div className="bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/60 rounded-2xl p-3 space-y-2.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-indigo-900 dark:text-indigo-200">
-              বক্তা ও কার্ডের তথ্য (বাংলা)
+              নাম, পদবি ও অতিরিক্ত তথ্য
             </span>
             <button
               type="button"
@@ -1910,6 +1920,7 @@ export function LogoTabPanel({
 export function TemplatesTabPanel({ project, updateProject }: PanelProps) {
   const [search, setSearch] = useState("");
   const [cat, setCat] = useState<string>("সব");
+  const [limit, setLimit] = useState(60);
 
   const counts = useMemo(() => {
     const map: Record<string, number> = { সব: TEMPLATES.length };
@@ -1933,6 +1944,9 @@ export function TemplatesTabPanel({ project, updateProject }: PanelProps) {
     });
   }, [search, cat]);
 
+  const visibleList = list.slice(0, limit);
+  const moreCount = Math.max(0, list.length - visibleList.length);
+
   const switchTemplate = (templateId: string) => {
     const nextTpl = getTemplateById(templateId);
     updateProject((p) => ({
@@ -1952,7 +1966,7 @@ export function TemplatesTabPanel({ project, updateProject }: PanelProps) {
           টেমপ্লেট বদলান
         </h3>
         <p className="text-[11px] text-slate-500">
-          আপনার লেখা ও ছবি অপরিবর্তিত থাকবে
+          {toBanglaDigits(TEMPLATES.length)}+ টেমপ্লেট · লেখা ও ছবি অটুট থাকবে
         </p>
       </div>
 
@@ -1961,13 +1975,16 @@ export function TemplatesTabPanel({ project, updateProject }: PanelProps) {
         <input
           type="text"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setLimit(60);
+          }}
           placeholder="টেমপ্লেট বা ক্যাটাগরি খুঁজুন..."
           className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
       </div>
 
-      <div className="flex flex-wrap gap-1 max-h-28 overflow-y-auto pr-1">
+      <div className="flex flex-wrap gap-1 max-h-32 overflow-y-auto pr-1">
         {["সব", ...TEMPLATE_CATEGORIES].map((c) => {
           const count = counts[c] ?? 0;
           if (c !== "সব" && count === 0) return null;
@@ -1976,7 +1993,10 @@ export function TemplatesTabPanel({ project, updateProject }: PanelProps) {
             <button
               key={c}
               type="button"
-              onClick={() => setCat(c)}
+              onClick={() => {
+                setCat(c);
+                setLimit(60);
+              }}
               className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border cursor-pointer ${
                 active
                   ? "bg-indigo-600 text-white border-indigo-600"
@@ -1998,6 +2018,7 @@ export function TemplatesTabPanel({ project, updateProject }: PanelProps) {
               onClick={() => {
                 setSearch("");
                 setCat("সব");
+                setLimit(60);
               }}
               className="px-3 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-semibold cursor-pointer"
             >
@@ -2005,7 +2026,7 @@ export function TemplatesTabPanel({ project, updateProject }: PanelProps) {
             </button>
           </div>
         )}
-        {list.map((t) => {
+        {visibleList.map((t) => {
           const active = t.id === project.templateId;
           return (
             <button
@@ -2036,6 +2057,15 @@ export function TemplatesTabPanel({ project, updateProject }: PanelProps) {
             </button>
           );
         })}
+        {moreCount > 0 && (
+          <button
+            type="button"
+            onClick={() => setLimit((prev) => prev + 60)}
+            className="w-full py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 cursor-pointer"
+          >
+            আরও দেখুন ({toBanglaDigits(moreCount)}+)
+          </button>
+        )}
       </div>
     </div>
   );

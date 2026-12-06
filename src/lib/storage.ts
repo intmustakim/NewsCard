@@ -93,12 +93,9 @@ export function createProject(
       ? crypto.randomUUID()
       : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`);
 
-  const defaultHeadline = tpl.isQuote
-    ? "সফল প্রতিষ্ঠান গড়তে হলে ছোট শুরু করে বড় স্বপ্ন দেখতে হয় এবং অটল ধৈর্য ধরে এগিয়ে যেতে হয়।"
-    : "রাজধানীর আধুনিক অবকাঠামো উন্নয়নে নতুন মেগা প্রকল্পের কাজ শুরু হয়েছে";
-
+  const sample = getPreviewSampleForTemplate(tpl);
   const dateText = overrides?.dateText ?? formatBanglaDate();
-  const headline = overrides?.headline || defaultHeadline;
+  const headline = overrides?.headline || sample.headline || "রাজধানীর আধুনিক অবকাঠামো উন্নয়নে নতুন মেগা প্রকল্পের কাজ শুরু হয়েছে";
 
   return {
     id,
@@ -106,21 +103,22 @@ export function createProject(
     projectName: overrides?.projectName ?? tpl.name,
     sourceUrl: overrides?.sourceUrl ?? "",
     headline,
-    highlightedWords: overrides?.highlightedWords ?? [3, 4],
+    highlightedWords: overrides?.highlightedWords ?? sample.highlightedWords ?? [3, 4],
     highlightMode: "words",
     highlightPhrases: overrides?.highlightPhrases ?? [],
     subheading: overrides?.subheading ?? "",
     categoryBadge: overrides?.categoryBadge ?? tpl.defaultBadge,
     footerButtonText: overrides?.footerButtonText ?? tpl.defaultFooterButton,
-    websiteUrl: overrides?.websiteUrl ?? "newsportal.com",
-    portalName: overrides?.portalName ?? "নিউজ স্টুডিও",
+    websiteUrl: overrides?.websiteUrl ?? sample.websiteUrl ?? "newsportal.com",
+    portalName: overrides?.portalName ?? sample.portalName ?? "নিউজ স্টুডিও",
     dateText,
-    quoteSpeaker: overrides?.quoteSpeaker ?? "ড. রফিকুল ইসলাম",
-    quoteRole: overrides?.quoteRole ?? "অর্থনীতিবিদ ও বিশ্লেষক",
-    quoteTag: overrides?.quoteTag ?? "উক্তি কার্ড",
-    quoteSource: overrides?.quoteSource ?? "দৈনিক বিশেষ সাক্ষাৎকার",
+    quoteSpeaker: overrides?.quoteSpeaker ?? sample.quoteSpeaker ?? "ড. রফিকুল ইসলাম",
+    quoteRole: overrides?.quoteRole ?? sample.quoteRole ?? "অর্থনীতিবিদ ও বিশ্লেষক",
+    quoteTag: overrides?.quoteTag ?? tpl.defaultBadge,
+    quoteSource: overrides?.quoteSource ?? "মতামত কমেন্টে",
     imageSrc:
       overrides?.imageSrc ??
+      sample.imageSrc ??
       (tpl.isQuote ? DEFAULT_AVATAR_PHOTO : DEFAULT_NEWS_PHOTO),
     imageZoom: overrides?.imageZoom ?? 100,
     imageX: overrides?.imageX ?? 0,

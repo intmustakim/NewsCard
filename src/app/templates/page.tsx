@@ -8,7 +8,11 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CardCanvas } from "@/components/CardCanvas";
 import { useLanguage } from "@/components/LanguageProvider";
-import { TEMPLATE_CATEGORIES, TEMPLATES } from "@/data/templates";
+import {
+  DARK_COLLECTION_CATEGORIES,
+  TEMPLATE_CATEGORIES,
+  TEMPLATES,
+} from "@/data/templates";
 import { createPreviewProject, createProject, saveProject } from "@/lib/storage";
 import { toBanglaDigits } from "@/lib/utils";
 import type { TemplateSpec } from "@/types/photocard";
@@ -19,29 +23,57 @@ export default function TemplatesPage() {
   const bn = lang === "bn";
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<"popular" | "name">("popular");
+  const [collectionFilter, setCollectionFilter] = useState<
+    "all" | "dark" | "news"
+  >("all");
   const [selectedCat, setSelectedCat] = useState<string>("সব");
   const [visibleCount, setVisibleCount] = useState(24);
   const [previewTpl, setPreviewTpl] = useState<TemplateSpec | null>(null);
 
+  const darkCatSet = useMemo(
+    () => new Set<string>(DARK_COLLECTION_CATEGORIES),
+    [],
+  );
+
   useEffect(() => {
     const paramCat = new URLSearchParams(window.location.search).get("cat");
-    if (paramCat && TEMPLATE_CATEGORIES.includes(paramCat as (typeof TEMPLATE_CATEGORIES)[number])) {
+    if (
+      paramCat &&
+      TEMPLATE_CATEGORIES.includes(
+        paramCat as (typeof TEMPLATE_CATEGORIES)[number],
+      )
+    ) {
       const id = requestAnimationFrame(() => setSelectedCat(paramCat));
       return () => cancelAnimationFrame(id);
     }
   }, []);
 
+  const visibleCategoryList = useMemo(() => {
+    if (collectionFilter === "dark") return DARK_COLLECTION_CATEGORIES;
+    if (collectionFilter === "news") {
+      return TEMPLATE_CATEGORIES.filter((c) => !darkCatSet.has(c));
+    }
+    return TEMPLATE_CATEGORIES;
+  }, [collectionFilter, darkCatSet]);
+
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { সব: TEMPLATES.length };
+    let totalInGroup = 0;
+    const counts: Record<string, number> = {};
     for (const t of TEMPLATES) {
+      if (collectionFilter === "dark" && !t.id.startsWith("dc-")) continue;
+      if (collectionFilter === "news" && t.id.startsWith("dc-")) continue;
+      totalInGroup += 1;
       counts[t.category] = (counts[t.category] ?? 0) + 1;
     }
+    counts["সব"] = totalInGroup;
     return counts;
-  }, []);
+  }, [collectionFilter]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = TEMPLATES.filter((t) => {
+      if (collectionFilter === "dark" && !t.id.startsWith("dc-")) return false;
+      if (collectionFilter === "news" && t.id.startsWith("dc-")) return false;
       if (selectedCat !== "সব" && t.category !== selectedCat) return false;
       if (q) {
         return (
@@ -57,7 +89,7 @@ export default function TemplatesPage() {
       return [...list].sort((a, b) => a.name.localeCompare(b.name, "bn"));
     }
     return [...list].sort((a, b) => a.popularRank - b.popularRank);
-  }, [search, sortBy, selectedCat]);
+  }, [search, sortBy, selectedCat, collectionFilter]);
 
   const visibleTemplates = filtered.slice(0, visibleCount);
   const remaining = Math.max(0, filtered.length - visibleTemplates.length);
@@ -140,12 +172,53 @@ export default function TemplatesPage() {
           </div>
         </div>
 
+        {/* Collection Group Switcher */}
+        <div className="flex flex-wrap items-center gap-2 mb-4">
+          {[
+            {
+              key: "all" as const,
+              label: bn
+                ? `সব টেমপ্লেট (${toBanglaDigits(TEMPLATES.length)})`
+                : `All (${TEMPLATES.length})`,
+            },
+            {
+              key: "dark" as const,
+              label: bn
+                ? `ডার্ক স্পেশাল কালেকশন (${toBanglaDigits(2000)})`
+                : "Dark Luxury Collection (2000)",
+            },
+            {
+              key: "news" as const,
+              label: bn
+                ? `নিউজ ও উক্তি (${toBanglaDigits(TEMPLATES.length - 2000)})`
+                : `News & Quotes (${TEMPLATES.length - 2000})`,
+            },
+          ].map((g) => (
+            <button
+              key={g.key}
+              type="button"
+              onClick={() => {
+                setCollectionFilter(g.key);
+                setSelectedCat("সব");
+                setVisibleCount(24);
+              }}
+              className={`px-4 py-1.5 rounded-full text-xs font-extrabold border cursor-pointer ${
+                collectionFilter === g.key
+                  ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+                  : "bg-zinc-50 dark:bg-[#0D0D11] text-zinc-600 dark:text-zinc-300 border-black/[0.08] dark:border-white/[0.1] hover:border-black/30 dark:hover:border-white/30"
+              }`}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
+
         {/* Category Filter Tabs */}
         <div
           role="tablist"
           className="flex items-center gap-2 overflow-x-auto pb-3 mb-7"
         >
-          {["সব", ...TEMPLATE_CATEGORIES].map((cat) => {
+          {["সব", ...visibleCategoryList].map((cat) => {
             const count = categoryCounts[cat] ?? 0;
             if (cat !== "সব" && count === 0) return null;
             const active = selectedCat === cat;
@@ -187,6 +260,7 @@ export default function TemplatesPage() {
             <button
               type="button"
               onClick={() => {
+                setCollectionFilter("all");
                 setSearch("");
                 setSelectedCat("সব");
                 setVisibleCount(24);

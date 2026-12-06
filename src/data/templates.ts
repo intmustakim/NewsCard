@@ -4,8 +4,33 @@ import type {
   TemplateCategory,
   TemplateSpec,
 } from "@/types/photocard";
+import { DARK_COLLECTION_SEEDS, type SeedTuple } from "@/data/darkCollection";
+
+export const DARK_COLLECTION_CATEGORIES: TemplateCategory[] = [
+  "জন্মদিন",
+  "কন্ট্রিবিউটর ও টিম",
+  "শোক ও শ্রদ্ধাঞ্জলি",
+  "অভিনন্দন ও সাফল্য",
+  "জরুরি রক্তদান",
+  "অতিথি ও স্পিকার",
+  "ক্যাম্পাস ও ইভেন্ট",
+  "নিয়োগ ও ভলান্টিয়ার",
+  "জরুরি নোটিশ",
+  "ঈদ, জুমা ও দোয়া",
+  "জাতীয় দিবস",
+  "আগে বনাম এখন",
+  "আপনি জানেন কি?",
+  "কুইজ ও পোল",
+  "তালিকা ও বুলেট",
+  "বই ও মুভি রিভিউ",
+  "টুইট ও থ্রেড",
+  "ক্রেতার রিভিউ",
+  "অফার ও ডিসকাউন্ট",
+  "বাজারদর ও রেট",
+];
 
 export const TEMPLATE_CATEGORIES: TemplateCategory[] = [
+  ...DARK_COLLECTION_CATEGORIES,
   "পিএসডি ডিফল্ট",
   "মতামত ও উক্তি",
   "জাতীয়",
@@ -34,21 +59,6 @@ export const TEMPLATE_CATEGORIES: TemplateCategory[] = [
   "রাজনীতি",
   "বিনোদন",
   "স্বাস্থ্য",
-];
-
-type SeedTuple = [
-  id: string,
-  name: string,
-  category: TemplateCategory,
-  subtitle: string,
-  layoutKind: TemplateSpec["layoutKind"],
-  primary: string,
-  secondary: string,
-  highlight: string,
-  badge: string,
-  fontId?: string,
-  isQuote?: boolean,
-  isVideo?: boolean,
 ];
 
 const SEEDS: SeedTuple[] = [
@@ -521,6 +531,36 @@ const PRIMARY_POOL = [
   "#2c1654",
   "#481421",
   "#082f49",
+  "#060609",
+  "#070b18",
+  "#130820",
+  "#18070d",
+  "#041612",
+  "#140e06",
+  "#05141c",
+  "#160914",
+  "#0b0f17",
+  "#0d0b21",
+  "#06150c",
+  "#140c08",
+  "#1c0810",
+  "#051718",
+  "#0a0c10",
+  "#170a24",
+  "#091224",
+  "#1a060b",
+  "#0a160a",
+  "#160f05",
+  "#06101e",
+  "#120718",
+  "#120909",
+  "#051621",
+  "#0f1407",
+  "#150b07",
+  "#0d111a",
+  "#110824",
+  "#081216",
+  "#190816",
 ];
 
 const SECONDARY_POOL = [
@@ -562,11 +602,13 @@ const FRAME_SHAPES: FrameShapeKind[] = [
   "cut-corners",
 ];
 
+const ALL_SEEDS: SeedTuple[] = [...SEEDS, ...DARK_COLLECTION_SEEDS];
+
 const usedLayoutPrimary = new Set<string>();
 const usedCombo = new Set<string>();
 const layoutCountMap = new Map<string, number>();
 
-export const TEMPLATES: TemplateSpec[] = SEEDS.map((s, idx) => {
+export const TEMPLATES: TemplateSpec[] = ALL_SEEDS.map((s, idx) => {
   const [
     id,
     name,
@@ -582,13 +624,14 @@ export const TEMPLATES: TemplateSpec[] = SEEDS.map((s, idx) => {
     isVideo = false,
   ] = s;
 
+  const isDarkEntry = id.startsWith("dc-");
   const occ = layoutCountMap.get(layoutKind) ?? 0;
   layoutCountMap.set(layoutKind, occ + 1);
 
   let primary = rawPrimary;
   let secondary = rawSecondary;
 
-  // Guarantee zero (layoutKind + primary) collisions across all templates
+  // Guarantee unique (layoutKind + primary) where pool permits, keeping dc-* deep dark
   if (usedLayoutPrimary.has(`${layoutKind}|${primary}`)) {
     for (let i = 0; i < PRIMARY_POOL.length; i++) {
       const candidate = PRIMARY_POOL[(idx + i * 3) % PRIMARY_POOL.length];
@@ -614,27 +657,32 @@ export const TEMPLATES: TemplateSpec[] = SEEDS.map((s, idx) => {
   }
   usedCombo.add(`${layoutKind}|${primary}|${secondary}`);
 
-  const bgTexture: BgTextureKind =
-    occ === 0 ? "clean" : BG_TEXTURES[(occ + (idx % 3)) % BG_TEXTURES.length];
+  const bgTexture: BgTextureKind = isDarkEntry
+    ? BG_TEXTURES[(occ + idx) % BG_TEXTURES.length]
+    : occ === 0
+      ? "clean"
+      : BG_TEXTURES[(occ + (idx % 3)) % BG_TEXTURES.length];
   const frameShape: FrameShapeKind =
-    occ === 0 ? "rounded" : FRAME_SHAPES[occ % FRAME_SHAPES.length];
+    occ === 0 ? "rounded" : FRAME_SHAPES[(occ + (isDarkEntry ? idx : 0)) % FRAME_SHAPES.length];
 
   const isLightBg =
-    layoutKind === "clean-white" ||
-    layoutKind === "broadsheet-paper" ||
-    layoutKind === "prothom-minimal" ||
-    layoutKind === "fact-check" ||
-    layoutKind === "magazine-overlap" ||
-    layoutKind === "swiss-grid" ||
-    layoutKind === "retro-press";
+    !isDarkEntry &&
+    (layoutKind === "clean-white" ||
+      layoutKind === "broadsheet-paper" ||
+      layoutKind === "prothom-minimal" ||
+      layoutKind === "fact-check" ||
+      layoutKind === "magazine-overlap" ||
+      layoutKind === "swiss-grid" ||
+      layoutKind === "retro-press");
 
   const hasLightTextSurface =
-    isLightBg ||
-    layoutKind === "inset-polaroid" ||
-    layoutKind === "polaroid-tilt" ||
-    layoutKind === "quote-circle" ||
-    layoutKind === "quote-box" ||
-    layoutKind === "quote-halftone-arc";
+    !isDarkEntry &&
+    (isLightBg ||
+      layoutKind === "inset-polaroid" ||
+      layoutKind === "polaroid-tilt" ||
+      layoutKind === "quote-circle" ||
+      layoutKind === "quote-box" ||
+      layoutKind === "quote-halftone-arc");
 
   const resolvedHighlight =
     hasLightTextSurface && /^#(fde047|facc15|ece304|ffffff)$/i.test(highlight)
@@ -650,20 +698,20 @@ export const TEMPLATES: TemplateSpec[] = SEEDS.map((s, idx) => {
     bgTexture,
     frameShape,
     defaultBadge: badge,
-    defaultFooterButton: "বিস্তারিত কমেন্টে",
+    defaultFooterButton: isDarkEntry ? "শেয়ার করুন" : "বিস্তারিত কমেন্টে",
     width: isQuote ? 1200 : 2000,
     height: isQuote ? 1500 : 2000,
     palette: {
       primary,
       secondary,
       bg: isLightBg ? "#ffffff" : primary,
-      cardBg: layoutKind === "broadsheet-paper" ? "#fbf7ee" : "#ffffff",
+      cardBg: layoutKind === "broadsheet-paper" ? "#fbf7ee" : isDarkEntry ? "#0b0b10" : "#ffffff",
       text: hasLightTextSurface ? "#0f172a" : "#ffffff",
       highlight: resolvedHighlight,
       badgeBg: secondary,
       badgeText: "#ffffff",
-      footerBg: isLightBg ? "#f8fafc" : "#ffffff",
-      footerText: isLightBg ? "#0f172a" : primary,
+      footerBg: isDarkEntry ? "#09090b" : isLightBg ? "#f8fafc" : "#ffffff",
+      footerText: isDarkEntry ? "#f4f4f5" : isLightBg ? "#0f172a" : primary,
     },
     defaultFontId: fontId,
     isQuote,
@@ -672,8 +720,12 @@ export const TEMPLATES: TemplateSpec[] = SEEDS.map((s, idx) => {
   };
 });
 
+const TEMPLATE_MAP = new Map<string, TemplateSpec>(
+  TEMPLATES.map((t) => [t.id, t]),
+);
+
 export function getTemplateById(id: string): TemplateSpec {
-  return TEMPLATES.find((t) => t.id === id) ?? TEMPLATES[0];
+  return TEMPLATE_MAP.get(id) ?? TEMPLATES[0];
 }
 
 export const HERO_FEATURED_TEMPLATES: TemplateSpec[] = [

@@ -115,25 +115,27 @@ const HERO_CARD_COPIES: Array<Partial<CardProject>> = [
 ];
 
 const CURATED_HOME_IDS = [
+  "dc-birthday-1",
+  "dc-contributor-1",
+  "dc-speaker-1",
+  "dc-offer-1",
+  "dc-tribute-1",
+  "dc-quiz-poll-1",
   "psd-green",
-  "psd-maroon",
-  "brk-black-spotlight",
   "brk-crimson-live",
-  "nat-emerald-blend",
-  "spt-bpl-cricket-scoreboard",
-  "fc-verified-green",
-  "quote-gradient-drama",
 ];
 
 const QUICK_CATEGORIES = [
+  { key: "জন্মদিন", en: "Birthday" },
+  { key: "কন্ট্রিবিউটর ও টিম", en: "Contributor & Team" },
+  { key: "অতিথি ও স্পিকার", en: "Speakers" },
+  { key: "শোক ও শ্রদ্ধাঞ্জলি", en: "Tribute" },
+  { key: "অভিনন্দন ও সাফল্য", en: "Congrats" },
+  { key: "জরুরি রক্তদান", en: "Blood Donate" },
+  { key: "অফার ও ডিসকাউন্ট", en: "Offers" },
   { key: "ব্রেকিং নিউজ", en: "Breaking News" },
-  { key: "মতামত ও উক্তি", en: "Quotes" },
-  { key: "জাতীয়", en: "National" },
-  { key: "খেলাধুলা", en: "Sports" },
-  { key: "লাইভ আপডেট", en: "Live Updates" },
-  { key: "ফ্যাক্ট চেক", en: "Fact Check" },
-  { key: "রাজনীতি", en: "Politics" },
-  { key: "প্রযুক্তি", en: "Tech" },
+  { key: "কুইজ ও পোল", en: "Quiz & Poll" },
+  { key: "ঈদ, জুমা ও দোয়া", en: "Islamic" },
 ];
 
 export default function HomePage() {

@@ -1,7 +1,23 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, HelpCircle, Play, Quote, Radio, Star, Trophy } from "lucide-react";
+import {
+  Award,
+  Briefcase,
+  Cake,
+  CheckCircle2,
+  Droplet,
+  Flame,
+  HelpCircle,
+  Mic,
+  Play,
+  Quote,
+  Radio,
+  Sparkles,
+  Star,
+  Tag,
+  Trophy,
+} from "lucide-react";
 import { getFontById } from "@/data/fonts";
 import { getTemplateById } from "@/data/templates";
 import { DEFAULT_NEWS_PHOTO } from "@/lib/utils";
@@ -716,10 +732,18 @@ export const CardCanvas = React.memo(function CardCanvas({
               <span className="w-2.5 h-2.5 rounded-full bg-current opacity-85" />
             </span>
             <span
-              style={{
-                backgroundColor: tpl.palette.primary,
-                color: getContrastText(tpl.palette.primary),
-              }}
+              style={
+                darkMode
+                  ? {
+                      backgroundColor: "rgba(255,255,255,0.12)",
+                      color: "#ffffff",
+                      border: "1px solid rgba(255,255,255,0.24)",
+                    }
+                  : {
+                      backgroundColor: tpl.palette.primary,
+                      color: getContrastText(tpl.palette.primary),
+                    }
+              }
               className="px-6 py-2 rounded-full text-[22px] font-bold shadow-sm whitespace-nowrap"
             >
               {project.footerButtonText}
@@ -2290,6 +2314,621 @@ export const CardCanvas = React.memo(function CardCanvas({
                 <span>{project.dateText}</span>
               </div>
             </div>
+          </div>
+        );
+
+      // 35. Pinterest Dark Luxury Birthday Halo
+      case "dark-luxe-birthday":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(circle at 50% 34%, ${secondary}3a 0%, transparent 56%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+            }}
+            className="relative w-full h-full p-11 flex flex-col justify-between overflow-hidden text-white border-[3px] border-white/15"
+          >
+            {/* Ornamental corner sparkles */}
+            <div
+              style={{ borderColor: `${secondary}55` }}
+              className="pointer-events-none absolute inset-5 rounded-[34px] border border-dashed"
+            />
+            <div className="relative z-10 flex items-center justify-between">
+              <div
+                style={{
+                  backgroundColor: `${secondary}24`,
+                  borderColor: `${secondary}77`,
+                  color: "#fef08a",
+                }}
+                className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border text-[22px] font-black tracking-wide"
+              >
+                <Cake className="w-6 h-6" />
+                {project.categoryBadge || "শুভ জন্মদিন"}
+              </div>
+              {renderLogo(true)}
+            </div>
+
+            <div className="relative z-10 my-auto flex flex-col items-center gap-6 py-4">
+              {/* Glowing concentric portrait halo */}
+              <div className="relative flex items-center justify-center">
+                <div
+                  style={{ borderColor: `${secondary}45` }}
+                  className="absolute -inset-5 rounded-full border-2 animate-none"
+                />
+                <div
+                  style={{
+                    borderColor: secondary,
+                    boxShadow: `0 0 65px ${secondary}55`,
+                  }}
+                  className="w-[370px] h-[370px] rounded-full overflow-hidden border-[6px] bg-zinc-950"
+                >
+                  {renderPhoto()}
+                </div>
+                <span
+                  style={{ backgroundColor: secondary, color: getContrastText(secondary) }}
+                  className="absolute -bottom-3 px-6 py-1.5 rounded-full text-[22px] font-black shadow-xl flex items-center gap-2"
+                >
+                  <Sparkles className="w-5 h-5" />
+                  {project.quoteSpeaker || "প্রিয় মানুষ"}
+                </span>
+              </div>
+
+              <div className="mt-3 w-full">
+                {renderHeadline("#ffffff", 48, "center")}
+              </div>
+              {project.quoteRole && (
+                <div className="text-[23px] font-semibold text-white/75 tracking-wide text-center -mt-2">
+                  {project.quoteRole}
+                </div>
+              )}
+            </div>
+
+            <div className="relative z-10 pt-4 border-t border-white/15">
+              {renderFooterBar(true)}
+            </div>
+          </div>
+        );
+
+      // 36. Dark Glass Contributor / Team Member Spotlight Card
+      case "dark-contributor-id":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(circle at 82% 18%, ${secondary}44 0%, transparent 48%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span
+                  style={{ backgroundColor: secondary }}
+                  className="w-3.5 h-3.5 rounded-full shadow-lg"
+                />
+                <span className="text-[22px] font-black uppercase tracking-widest text-white/90">
+                  {project.categoryBadge || "টিম মেম্বার"}
+                </span>
+              </div>
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 rounded-[34px] bg-white/[0.06] backdrop-blur-md border border-white/15 p-7 flex flex-col justify-between shadow-2xl">
+              <div className="grid grid-cols-12 gap-6 items-center flex-1 min-h-0">
+                <div
+                  style={{
+                    borderColor: `${secondary}88`,
+                    boxShadow: `0 18px 50px -10px ${secondary}44`,
+                  }}
+                  className={`col-span-6 h-full min-h-[360px] ${photoRadius} overflow-hidden border-[4px] bg-zinc-900`}
+                >
+                  {renderPhoto()}
+                </div>
+                <div className="col-span-6 flex flex-col justify-center gap-4">
+                  <span
+                    style={{
+                      backgroundColor: `${secondary}24`,
+                      borderColor: `${secondary}66`,
+                      color: tpl.palette.highlight,
+                    }}
+                    className="self-start inline-flex items-center gap-2 px-4 py-1.5 rounded-lg border text-[19px] font-extrabold"
+                  >
+                    <CheckCircle2 className="w-5 h-5" />
+                    ভেরিফায়েড সদস্য
+                  </span>
+                  <div className="text-[40px] font-black leading-tight text-white">
+                    {project.quoteSpeaker || "নাম লিখুন"}
+                  </div>
+                  <div
+                    style={{ color: tpl.palette.highlight }}
+                    className="text-[24px] font-bold"
+                  >
+                    {project.quoteRole || "কন্ট্রিবিউটর ও লেখক"}
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6 mt-5 border-t border-white/10">
+                {renderHeadline("#f4f4f5", 42, "left")}
+              </div>
+            </div>
+
+            <div className="pt-2">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 37. Solemn Dark Noir Condolence / Tribute Frame
+      case "dark-tribute-noir":
+        return (
+          <div
+            style={{
+              background: `radial-gradient(circle at 50% 28%, #27272a 0%, #09090b 65%, #000000 100%)`,
+            }}
+            className="relative w-full h-full p-11 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="pointer-events-none absolute inset-6 border border-white/15 rounded-2xl" />
+            <div className="pointer-events-none absolute inset-8 border border-white/10 rounded-xl" />
+
+            <div className="relative z-10 flex items-center justify-between px-4">
+              <span className="px-5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[21px] font-bold text-zinc-200 tracking-wide">
+                {project.categoryBadge || "গভীর শোক ও শ্রদ্ধাঞ্জলি"}
+              </span>
+              {renderLogo(true)}
+            </div>
+
+            <div className="relative z-10 my-auto flex flex-col items-center gap-6 px-4">
+              <div className="w-[360px] h-[360px] rounded-full overflow-hidden border-[5px] border-zinc-400/50 shadow-2xl grayscale contrast-125 bg-zinc-900">
+                {renderPhoto()}
+              </div>
+              <div className="text-center space-y-1">
+                <div className="text-[36px] font-black text-white">
+                  {project.quoteSpeaker || "শ্রদ্ধেয় ব্যক্তিত্ব"}
+                </div>
+                {project.quoteRole && (
+                  <div className="text-[22px] text-zinc-400 font-semibold">
+                    {project.quoteRole}
+                  </div>
+                )}
+              </div>
+              <div className="w-full">{renderHeadline("#f4f4f5", 46, "center")}</div>
+            </div>
+
+            <div className="relative z-10 px-4 pt-4 border-t border-white/10">
+              {renderFooterBar(true)}
+            </div>
+          </div>
+        );
+
+      // 38. Dark Celebration / Achievement Trophy Card
+      case "dark-congrats-trophy":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(circle at 50% 25%, ${secondary}45 0%, transparent 55%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              <span
+                style={{
+                  backgroundColor: secondary,
+                  color: getContrastText(secondary),
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-[22px] font-black shadow-lg"
+              >
+                <Award className="w-6 h-6" />
+                {project.categoryBadge || "অভিনন্দন"}
+              </span>
+              {renderLogo(true)}
+            </div>
+
+            <div className="relative flex-1 my-6 min-h-0 flex flex-col gap-5">
+              <div
+                style={{ borderColor: `${secondary}88` }}
+                className={`relative flex-1 min-h-0 ${photoRadius} overflow-hidden border-[5px] shadow-2xl`}
+              >
+                {renderPhoto()}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-[55]" />
+                {project.quoteSpeaker && (
+                  <div className="absolute bottom-5 left-6 right-6 z-[65] flex items-center justify-between gap-4">
+                    <div>
+                      <div className="text-[34px] font-black text-white leading-tight">
+                        {project.quoteSpeaker}
+                      </div>
+                      {project.quoteRole && (
+                        <div style={{ color: tpl.palette.highlight }} className="text-[21px] font-bold">
+                          {project.quoteRole}
+                        </div>
+                      )}
+                    </div>
+                    <div
+                      style={{ backgroundColor: secondary, color: getContrastText(secondary) }}
+                      className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-xl shrink-0"
+                    >
+                      <Trophy className="w-8 h-8" />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div>{renderHeadline("#ffffff", 48, "center")}</div>
+            </div>
+
+            <div className="pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 39. High-Contrast Dark Emergency Blood Donation Card
+      case "dark-blood-urgent":
+        return (
+          <div
+            style={{
+              backgroundColor: "#0a0709",
+              backgroundImage: `radial-gradient(circle at 20% 20%, rgba(225,29,72,0.34), transparent 52%), radial-gradient(rgba(255,255,255,0.06) 1.5px, transparent 1.5px)`,
+              backgroundSize: "100% 100%, 24px 24px",
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-rose-600 text-white text-[22px] font-black shadow-lg">
+                <Droplet className="w-6 h-6 fill-current" />
+                {project.categoryBadge || "জরুরি রক্তের প্রয়োজন"}
+              </div>
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 grid grid-cols-12 gap-6 items-stretch">
+              <div className="col-span-5 relative rounded-3xl overflow-hidden border-[4px] border-rose-500/60 shadow-2xl bg-zinc-900">
+                {renderPhoto()}
+              </div>
+              <div className="col-span-7 flex flex-col justify-between rounded-3xl bg-white/[0.05] border border-white/15 p-7">
+                <div className="flex items-center gap-3">
+                  <span className="px-4 py-1.5 rounded-xl bg-rose-600/25 border border-rose-500/60 text-rose-300 font-black text-[22px]">
+                    জরুরি আবেদন
+                  </span>
+                  <span className="text-[20px] text-zinc-400 font-semibold">
+                    {project.dateText}
+                  </span>
+                </div>
+                <div className="my-auto py-3">
+                  {renderHeadline("#ffffff", 44, "left")}
+                </div>
+                <div className="pt-4 border-t border-white/15 space-y-1">
+                  <div className="text-[25px] font-black text-rose-300">
+                    {project.quoteSpeaker || "যোগাযোগ: ০১৭XX-XXXXXX"}
+                  </div>
+                  <div className="text-[20px] text-zinc-300 font-medium">
+                    {project.quoteRole || "ঢাকা মেডিকেল কলেজ হাসপাতাল"}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 40. Dark Studio Speaker / Podcast Stage Flyer
+      case "dark-speaker-stage":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(ellipse 65% 55% at 75% 32%, ${secondary}48 0%, transparent 65%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              <span
+                style={{ borderColor: secondary, color: tpl.palette.highlight }}
+                className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full border-2 font-bold text-[21px] tracking-wide"
+              >
+                <Mic className="w-5 h-5" />
+                {project.categoryBadge || "লাইভ স্পিকার"}
+              </span>
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 flex flex-col justify-between gap-6">
+              <div className="grid grid-cols-12 gap-6 items-center flex-1 min-h-0">
+                <div className="col-span-6 flex flex-col justify-center gap-4">
+                  <span
+                    style={{ color: secondary }}
+                    className="text-[22px] font-extrabold uppercase tracking-widest"
+                  >
+                    ● বিশেষ অতিথি ও আলোচনা
+                  </span>
+                  {renderHeadline("#ffffff", 46, "left")}
+                  <div className="pt-3 border-t border-white/15">
+                    <div className="text-[30px] font-black text-white">
+                      {project.quoteSpeaker || "অতিথির নাম"}
+                    </div>
+                    <div style={{ color: tpl.palette.highlight }} className="text-[21px] font-bold mt-0.5">
+                      {project.quoteRole || "প্রধান আলোচক"}
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    borderColor: `${secondary}88`,
+                    boxShadow: `0 25px 60px -15px ${secondary}55`,
+                  }}
+                  className={`col-span-6 h-full min-h-[420px] ${photoRadius} overflow-hidden border-[5px] bg-zinc-900`}
+                >
+                  {renderPhoto()}
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-white/15">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 41. Dark Blueprint Grid Hiring / Notice / Rate Card
+      case "dark-hiring-grid":
+        return (
+          <div
+            style={{
+              backgroundColor: primary,
+              backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.055) 1px, transparent 1px)`,
+              backgroundSize: "48px 48px",
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              <div
+                style={{
+                  backgroundColor: secondary,
+                  color: getContrastText(secondary),
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-[22px] font-black shadow-lg"
+              >
+                <Briefcase className="w-5 h-5" />
+                {project.categoryBadge || "নিয়োগ বিজ্ঞপ্তি"}
+              </div>
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 flex flex-col gap-5">
+              <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-7 backdrop-blur-xs">
+                {renderHeadline("#ffffff", 48, "left")}
+              </div>
+              <div
+                style={{ borderColor: `${secondary}66` }}
+                className={`flex-1 min-h-0 ${photoRadius} overflow-hidden border-[4px] bg-zinc-900`}
+              >
+                {renderPhoto()}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-white/15">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 42. Pinterest Minimalist Dark Event Poster
+      case "dark-event-poster":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(circle at 15% 85%, ${secondary}45 0%, transparent 48%), radial-gradient(circle at 85% 15%, ${secondary}35 0%, transparent 45%)`,
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              {renderBadgePill(secondary)}
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 flex flex-col justify-between gap-5">
+              <div
+                style={{ borderColor: "rgba(255,255,255,0.22)" }}
+                className={`relative flex-1 min-h-0 ${photoRadius} overflow-hidden border-[4px] shadow-2xl`}
+              >
+                {renderPhoto()}
+                <div className="pointer-events-none absolute top-4 left-4 z-[65] px-4 py-1.5 rounded-full bg-black/75 border border-white/20 text-[20px] font-bold text-white">
+                  {project.dateText}
+                </div>
+              </div>
+
+              <div className="rounded-3xl bg-black/45 border border-white/15 p-6 backdrop-blur-md">
+                {renderHeadline("#ffffff", 46, "center")}
+              </div>
+            </div>
+
+            <div className="pt-2">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 43. Viral Dark Did-You-Know Curiosity Card
+      case "dark-did-you-know":
+        return (
+          <div
+            style={surfaceStyle(primary)}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div
+              aria-hidden
+              style={{ color: secondary }}
+              className="pointer-events-none absolute -top-10 -right-4 text-[340px] font-black leading-none opacity-10 select-none"
+            >
+              ?
+            </div>
+
+            <div className="relative z-10 flex items-center justify-between">
+              <div
+                style={{
+                  backgroundColor: secondary,
+                  color: getContrastText(secondary),
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-[22px] font-black shadow-lg"
+              >
+                <Flame className="w-5 h-5" />
+                {project.categoryBadge || "আপনি জানেন কি?"}
+              </div>
+              {renderLogo(true)}
+            </div>
+
+            <div className="relative z-10 my-5 flex-1 min-h-0 flex flex-col gap-5">
+              <div
+                style={{ borderColor: `${secondary}88` }}
+                className={`flex-1 min-h-0 ${photoRadius} overflow-hidden border-[4px] shadow-2xl`}
+              >
+                {renderPhoto()}
+              </div>
+              <div className="px-2">{renderHeadline("#ffffff", 48, "center")}</div>
+            </div>
+
+            <div className="relative z-10 pt-3 border-t border-white/15">
+              {renderFooterBar(true)}
+            </div>
+          </div>
+        );
+
+      // 44. Interactive Dark Quiz / Audience Poll Card
+      case "dark-quiz-poll":
+        return (
+          <div
+            style={surfaceStyle(primary)}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              {renderBadgePill(secondary)}
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-4 flex-1 min-h-0 flex flex-col justify-between gap-4">
+              <div className="h-[340px] rounded-3xl overflow-hidden border-2 border-white/20 shadow-xl">
+                {renderPhoto()}
+              </div>
+
+              <div>{renderHeadline("#ffffff", 44, "left")}</div>
+
+              <div className="grid grid-cols-1 gap-2.5">
+                {[
+                  { opt: "ক", label: project.quoteSpeaker || "হ্যাঁ, একমত" },
+                  { opt: "খ", label: project.quoteRole || "না, দ্বিমত" },
+                  { opt: "গ", label: project.quoteSource || "মতামত কমেন্টে" },
+                ].map((choice, cIdx) => (
+                  <div
+                    key={choice.opt}
+                    style={{
+                      borderColor: cIdx === 0 ? secondary : "rgba(255,255,255,0.16)",
+                      backgroundColor: cIdx === 0 ? `${secondary}22` : "rgba(255,255,255,0.05)",
+                    }}
+                    className="px-5 py-3 rounded-2xl border flex items-center gap-4 text-[24px] font-bold"
+                  >
+                    <span
+                      style={{
+                        backgroundColor: cIdx === 0 ? secondary : "rgba(255,255,255,0.14)",
+                        color: cIdx === 0 ? getContrastText(secondary) : "#ffffff",
+                      }}
+                      className="w-10 h-10 rounded-full flex items-center justify-center font-black shrink-0"
+                    >
+                      {choice.opt}
+                    </span>
+                    <span className="truncate">{choice.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 45. Dark 5-Star Movie / Book / Customer Review Card
+      case "dark-review-stars":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(circle at 50% 0%, ${secondary}3a 0%, transparent 55%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              {renderBadgePill(secondary)}
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 rounded-[34px] bg-white/[0.06] border border-white/15 p-7 flex flex-col justify-between shadow-2xl">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-1.5 text-amber-400">
+                  {[0, 1, 2, 3, 4].map((sIdx) => (
+                    <Star key={sIdx} className="w-8 h-8 fill-current" />
+                  ))}
+                </div>
+                <Quote style={{ color: secondary }} className="w-12 h-12 opacity-75" />
+              </div>
+
+              <div className="my-auto py-4">
+                {renderHeadline("#ffffff", 46, "left")}
+              </div>
+
+              <div className="flex items-center gap-5 pt-5 border-t border-white/15">
+                <div
+                  style={{ borderColor: secondary }}
+                  className="w-28 h-28 rounded-2xl overflow-hidden border-[3px] shrink-0 bg-zinc-900"
+                >
+                  {renderPhoto()}
+                </div>
+                <div>
+                  <div className="text-[30px] font-black text-white leading-tight">
+                    {project.quoteSpeaker || "সন্তুষ্ট গ্রাহক"}
+                  </div>
+                  <div style={{ color: tpl.palette.highlight }} className="text-[22px] font-bold mt-0.5">
+                    {project.quoteRole || "৫/৫ ভেরিফায়েড রিভিউ"}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 46. Cyber-Luxe Dark Flash Sale / Offer Promo Poster
+      case "dark-offer-promo":
+        return (
+          <div
+            style={{
+              backgroundColor: primary,
+              backgroundImage: `linear-gradient(135deg, ${secondary}38 0%, transparent 45%), radial-gradient(circle at 85% 80%, ${secondary}35, transparent 45%)`,
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              <div
+                style={{
+                  backgroundColor: secondary,
+                  color: getContrastText(secondary),
+                  boxShadow: `0 0 36px ${secondary}66`,
+                }}
+                className="inline-flex items-center gap-2 px-6 py-2 rounded-full text-[23px] font-black uppercase tracking-wider"
+              >
+                <Tag className="w-6 h-6" />
+                {project.categoryBadge || "মেগা অফার"}
+              </div>
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 flex flex-col gap-5">
+              <div
+                style={{
+                  borderColor: secondary,
+                  boxShadow: `0 20px 60px -15px ${secondary}55`,
+                }}
+                className={`relative flex-1 min-h-0 ${photoRadius} overflow-hidden border-[5px] bg-zinc-900`}
+              >
+                {renderPhoto()}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent z-[55]" />
+              </div>
+
+              <div>{renderHeadline("#ffffff", 50, "center")}</div>
+            </div>
+
+            <div className="pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
           </div>
         );
     }

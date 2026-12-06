@@ -409,6 +409,224 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
       imageSrc: VERIFIED_NEWS_PHOTOS.tea_garden,
     },
   ],
+  "জন্মদিন": [
+    {
+      headline: "আগামীর প্রতিটি দিন হোক আনন্দ, সুস্বাস্থ্য ও অসীম সাফল্যে উজ্জ্বল — শুভ জন্মদিন!",
+      highlightedWords: [9, 10],
+      portalName: "নিউজ স্টুডিও",
+      websiteUrl: "photocard.studio",
+      imageSrc: VERIFIED_NEWS_PHOTOS.speaker,
+      quoteSpeaker: "তানভীর আহমেদ",
+      quoteRole: "শুভ জন্মদিন · আজ বিশেষ দিন",
+    },
+    {
+      headline: "শুভ জন্মদিন! ভালোবাসা ও সৃজনশীলতায় ভরে উঠুক তোমার আগামীর পথচলা",
+      highlightedWords: [0, 1],
+      portalName: "ফটোকার্ড স্টুডিও",
+      websiteUrl: "photocard.studio",
+      imageSrc: VERIFIED_NEWS_PHOTOS.du_campus,
+      quoteSpeaker: "নুসরাত জাহান",
+      quoteRole: "বন্ধু ও সহকর্মীদের পক্ষ থেকে",
+    },
+  ],
+  "কন্ট্রিবিউটর ও টিম": [
+    {
+      headline: "আমাদের ক্রিয়েটিভ ডিজিটাল নিউজরুম ও এডিটোরিয়াল টিমে আপনাকে আন্তরিক স্বাগতম",
+      highlightedWords: [2, 3],
+      portalName: "ঢাকা পোস্ট",
+      websiteUrl: "dhakapost.com",
+      imageSrc: VERIFIED_NEWS_PHOTOS.speaker,
+      quoteSpeaker: "মাহমুদুল হাসান",
+      quoteRole: "সিনিয়র টেক কন্ট্রিবিউটর",
+    },
+    {
+      headline: "মাসের সেরা কন্ট্রিবিউটর হিসেবে স্বীকৃতি পেলেন অদম্য পরিশ্রমী টিম লিডার",
+      highlightedWords: [1, 2],
+      portalName: "প্রথম আলো",
+      websiteUrl: "prothomalo.com",
+      imageSrc: VERIFIED_NEWS_PHOTOS.du_campus,
+      quoteSpeaker: "সাদিয়া ইসলাম",
+      quoteRole: "কমিউনিটি অ্যাম্বাসেডর",
+    },
+  ],
+  "শোক ও শ্রদ্ধাঞ্জলি": [
+    {
+      headline: "ইন্না লিল্লাহি ওয়া ইন্না ইলাইহি রাজিউন — তাঁর অবদান চিরস্মরণীয় হয়ে থাকবে",
+      highlightedWords: [5, 6],
+      portalName: "দৈনিক ইত্তেফাক",
+      websiteUrl: "ittefaq.com.bd",
+      imageSrc: VERIFIED_NEWS_PHOTOS.mosque,
+      quoteSpeaker: "বরেণ্য শিক্ষাবিদ ও লেখক",
+      quoteRole: "গভীর শোক ও বিনম্র শ্রদ্ধা",
+    },
+  ],
+  "অভিনন্দন ও সাফল্য": [
+    {
+      headline: "বিসিএস ও জাতীয় মেধাতালিকায় কৃতিত্বপূর্ণ সাফল্যের জন্য আন্তরিক অভিনন্দন ও শুভকামনা",
+      highlightedWords: [3, 6],
+      portalName: "কালের কণ্ঠ",
+      websiteUrl: "kalerkantho.com",
+      imageSrc: VERIFIED_NEWS_PHOTOS.du_campus,
+      quoteSpeaker: "সাব্বির রহমান",
+      quoteRole: "জাতীয় সম্মাননা অর্জন ২০২৬",
+    },
+  ],
+  "জরুরি রক্তদান": [
+    {
+      headline: "ঢাকা মেডিকেলে জরুরি অপারেশনের জন্য ২ ব্যাগ O+ রক্তের প্রয়োজন, দ্রুত যোগাযোগ করুন",
+      highlightedWords: [5, 6],
+      portalName: "ব্লাড পার্টনার",
+      websiteUrl: "bloodpartner.com",
+      imageSrc: VERIFIED_NEWS_PHOTOS.dhaka_city,
+      quoteSpeaker: "০১৭XX-XXXXXX",
+      quoteRole: "ঢাকা মেডিকেল কলেজ হাসপাতাল",
+    },
+  ],
+  "অতিথি ও স্পিকার": [
+    {
+      headline: "আধুনিক ডিজিটাল সাংবাদিকতা ও এআই যুগ নিয়ে আজ রাত ৯টায় বিশেষ লাইভ টক-শো",
+      highlightedWords: [4, 5],
+      portalName: "যমুনা টিভি",
+      websiteUrl: "jamuna.tv",
+      imageSrc: VERIFIED_NEWS_PHOTOS.speaker,
+      quoteSpeaker: "অধ্যাপক ড. মুহাম্মদ ইউনূস",
+      quoteRole: "প্রধান আলোচক · লাইভ সেশন",
+    },
+  ],
+  "ক্যাম্পাস ও ইভেন্ট": [
+    {
+      headline: "বিশ্ববিদ্যালয় মিলনায়তনে শুরু হচ্ছে দুই দিনব্যাপী ন্যাশনাল টেক হ্যাকাথন ও ক্যারিয়ার ফেস্ট",
+      highlightedWords: [5, 6],
+      portalName: "ঢাকা পোস্ট",
+      websiteUrl: "dhakapost.com",
+      imageSrc: VERIFIED_NEWS_PHOTOS.du_campus,
+    },
+  ],
+  "নিয়োগ ও ভলান্টিয়ার": [
+    {
+      headline: "ক্যাম্পাস প্রতিনিধি ও গ্রাফিক্স ডিজাইনার পদে আকর্ষণীয় বেতনে নতুন নিয়োগ চলছে",
+      highlightedWords: [0, 1],
+      portalName: "নিউজ স্টুডিও",
+      websiteUrl: "photocard.studio",
+      imageSrc: VERIFIED_NEWS_PHOTOS.tech_ai,
+    },
+  ],
+  "জরুরি নোটিশ": [
+    {
+      headline: "অনিবার্য কারণবশত আগামীকালের সকল ক্লাস ও অফিসিয়াল কার্যক্রম অনলাইন মোডে চলবে",
+      highlightedWords: [5, 6],
+      portalName: "বিশ্ববিদ্যালয় ডেস্ক",
+      websiteUrl: "campus.edu.bd",
+      imageSrc: VERIFIED_NEWS_PHOTOS.parliament,
+    },
+  ],
+  "ঈদ, জুমা ও দোয়া": [
+    {
+      headline: "জুমা মোবারক! পবিত্র জুমার দিনে মহান রাব্বুল আলামীনের রহমত ও শান্তি বর্ষিত হোক",
+      highlightedWords: [0, 1],
+      portalName: "ইসলামিক ডেস্ক",
+      websiteUrl: "islamiccard.bd",
+      imageSrc: VERIFIED_NEWS_PHOTOS.mosque,
+    },
+  ],
+  "জাতীয় দিবস": [
+    {
+      headline: "মহান শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবসে সকল ভাষা শহীদের প্রতি গভীর শ্রদ্ধা",
+      highlightedWords: [0, 1],
+      portalName: "প্রথম আলো",
+      websiteUrl: "prothomalo.com",
+      imageSrc: VERIFIED_NEWS_PHOTOS.parliament,
+    },
+  ],
+  "আগে বনাম এখন": [
+    {
+      headline: "মেট্রোরেল চালুর আগে ও পরের ঢাকা: বদলে যাওয়া নগর যাতায়াতের তুলনামূলক চিত্র",
+      highlightedWords: [2, 4],
+      portalName: "সময় টিভি",
+      websiteUrl: "somoynews.tv",
+      imageSrc: VERIFIED_NEWS_PHOTOS.metro_rail,
+    },
+  ],
+  "আপনি জানেন কি?": [
+    {
+      headline: "বিশ্বের বৃহত্তম ম্যানগ্রোভ বন সুন্দরবনের ৬০ শতাংশেরও বেশি বাংলাদেশের ভূখণ্ডে অবস্থিত",
+      highlightedWords: [1, 2],
+      portalName: "বিজ্ঞান পত্রিকা",
+      websiteUrl: "sciencebd.net",
+      imageSrc: VERIFIED_NEWS_PHOTOS.tea_garden,
+    },
+  ],
+  "কুইজ ও পোল": [
+    {
+      headline: "ডিজিটাল পেমেন্ট ও স্মার্ট সিটি সেবা চালু হলে কি নগরজীবনের ভোগান্তি কমবে?",
+      highlightedWords: [0, 1],
+      portalName: "জনমত জরিপ",
+      websiteUrl: "poll.studio",
+      imageSrc: VERIFIED_NEWS_PHOTOS.dhaka_city,
+      quoteSpeaker: "হ্যাঁ, অবশ্যই কমবে",
+      quoteRole: "সময় লাগবে ও অবকাঠামো দরকার",
+    },
+  ],
+  "তালিকা ও বুলেট": [
+    {
+      headline: "স্মার্ট ক্যারিয়ার গড়তে ২০২৬ সালে তরুণদের শেখা উচিত এমন ৫টি আধুনিক দক্ষতা",
+      highlightedWords: [6, 7],
+      portalName: "টেক গাইড",
+      websiteUrl: "techguide.bd",
+      imageSrc: VERIFIED_NEWS_PHOTOS.tech_ai,
+    },
+  ],
+  "বই ও মুভি রিভিউ": [
+    {
+      headline: "অসাধারণ সিনেমাটোগ্রাফি ও টানটান গল্পের কারণে দর্শকদের মন জয় করেছে নতুন চলচ্চিত্রটি",
+      highlightedWords: [0, 1],
+      portalName: "সিনে রিভিউ",
+      websiteUrl: "reviewbd.com",
+      imageSrc: VERIFIED_NEWS_PHOTOS.books,
+      quoteSpeaker: "রেটিং: ৪.৮ / ৫.০",
+      quoteRole: "মাস্ট ওয়াচ · দর্শক ও সমালোচক প্রশংসিত",
+    },
+  ],
+  "টুইট ও থ্রেড": [
+    {
+      headline: "বড় পরিবর্তন একদিনে আসে না — প্রতিদিন ১% উন্নতিই বছরের শেষে অবিশ্বাস্য ফল দেয়।",
+      highlightedWords: [5, 6],
+      portalName: "পোস্ট থ্রেড",
+      websiteUrl: "x.com/studio",
+      imageSrc: VERIFIED_NEWS_PHOTOS.speaker,
+      quoteSpeaker: "আরিফুজ্জামান খান",
+      quoteRole: "@arifkhan · টেক বিশ্লেষক",
+    },
+  ],
+  "ক্রেতার রিভিউ": [
+    {
+      headline: "দ্রুত ডেলিভারি আর প্রিমিয়াম কোয়ালিটি দেখে দারুণ সন্তুষ্ট — সবাইকে নেওয়ার পরামর্শ রইল!",
+      highlightedWords: [3, 4],
+      portalName: "শপ ট্রাস্ট",
+      websiteUrl: "shopbd.com",
+      imageSrc: VERIFIED_NEWS_PHOTOS.airport,
+      quoteSpeaker: "রাইসা তাবাসসুম",
+      quoteRole: "ভেরিফায়েড ক্রেতা · ★★★★★",
+    },
+  ],
+  "অফার ও ডিসকাউন্ট": [
+    {
+      headline: "উইন্টার মেগা ফ্ল্যাশ সেল! সব কালেকশনে ৫০% পর্যন্ত বিশেষ ছাড় শুধু আজকের জন্য",
+      highlightedWords: [4, 5],
+      portalName: "স্টোর ডিল",
+      websiteUrl: "shopnow.bd",
+      imageSrc: VERIFIED_NEWS_PHOTOS.dhaka_city,
+    },
+  ],
+  "বাজারদর ও রেট": [
+    {
+      headline: "আজকের বাজার আপডেট: ২২ ক্যারেট স্বর্ণ ও বৈদেশিক মুদ্রার সর্বশেষ বিনিময় হার",
+      highlightedWords: [3, 4],
+      portalName: "অর্থ-বাণিজ্য",
+      websiteUrl: "marketbd.com",
+      imageSrc: VERIFIED_NEWS_PHOTOS.economy,
+    },
+  ],
 };
 
 function hashStr(s: string): number {

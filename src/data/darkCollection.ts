@@ -386,6 +386,19 @@ const BLUEPRINTS: CategoryBlueprint[] = [
   },
 ];
 
+export const DARK_STYLE_NAMES = [
+  "ফুল-ব্লিড পোস্টার",
+  "হ্যালো রিং",
+  "স্প্লিট বেন্টো",
+  "পোলারয়েড ওয়াটারমার্ক",
+  "রয়্যাল আর্চ",
+  "HUD রেটিকল",
+  "ফ্রস্টেড গ্লাস",
+  "কার্ভড ড্রয়ার",
+  "প্যানোরামা স্ট্রিপ",
+  "বোল্ড টাইপোগ্রাফি",
+];
+
 export const DARK_COLLECTION_SEEDS: SeedTuple[] = [];
 
 for (const bp of BLUEPRINTS) {
@@ -394,15 +407,16 @@ for (const bp of BLUEPRINTS) {
     const accent =
       LUMINOUS_ACCENTS[(i * 5 + bp.slug.charCodeAt(0) + Math.floor(i / 7)) % LUMINOUS_ACCENTS.length];
     const mood = DARK_MOOD_PREFIXES[(i + bp.slug.length) % DARK_MOOD_PREFIXES.length];
+    const styleName = DARK_STYLE_NAMES[i % DARK_STYLE_NAMES.length];
     const layout = bp.layouts[i % bp.layouts.length];
     const font = bp.fonts[(i + Math.floor(i / 5)) % bp.fonts.length];
     const badge = bp.badges[i % bp.badges.length];
-    const subtitle = bp.subtitles[i % bp.subtitles.length];
+    const subtitle = `${styleName} · ${bp.subtitles[i % bp.subtitles.length]}`;
     const editionNum = String(i + 1).padStart(2, "0");
 
     DARK_COLLECTION_SEEDS.push([
       `dc-${bp.slug}-${i + 1}`,
-      `${mood} ${base.name} ${accent.name} · ${bp.shortTag} #${editionNum}`,
+      `${styleName} ${accent.name} · ${bp.shortTag} #${editionNum} (${mood})`,
       bp.category,
       subtitle,
       layout,

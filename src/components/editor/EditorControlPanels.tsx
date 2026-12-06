@@ -403,6 +403,10 @@ export function TextTabPanel({
           "dark-speaker-stage",
           "dark-review-stars",
           "dark-quiz-poll",
+          "dark-social-tweet",
+          "dark-official-notice",
+          "dark-national-emblem",
+          "dark-versus-vs",
         ].includes(tpl.layoutKind)) && (
         <div className="bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/60 rounded-2xl p-3 space-y-2.5">
           <div className="flex items-center justify-between">

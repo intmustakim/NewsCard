@@ -108,7 +108,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "জন্মদিন",
     shortTag: "জন্মদিন কার্ড",
     badges: ["শুভ জন্মদিন", "বিশেষ শুভেচ্ছা", "জন্মদিন স্পেশাল", "হ্যাপি বার্থডে"],
-    layouts: ["dark-luxe-birthday", "spotlight-dark", "story-pill-float", "glass-blur-card", "quote-dark-glass"],
+    layouts: ["dark-luxe-birthday"],
     fonts: ["noto-serif-black", "hind-siliguri-bold", "galada", "baloo-da-heavy"],
     subtitles: [
       "পিন্টারেস্ট ডার্ক লাক্সারি জন্মদিন ফ্রেম",
@@ -122,7 +122,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "কন্ট্রিবিউটর ও টিম",
     shortTag: "টিম কার্ড",
     badges: ["নতুন কন্ট্রিবিউটর", "টিম স্পটলাইট", "স্টাফ পিক", "স্বাগতম টিমে"],
-    layouts: ["dark-contributor-id", "cyber-hud", "quote-dark-glass", "glass-blur-card", "dark-speaker-stage"],
+    layouts: ["dark-contributor-id"],
     fonts: ["hind-siliguri-bold", "noto-sans-black", "anek-bangla-bold", "space-grotesk"],
     subtitles: [
       "ডার্ক গ্লাস কন্ট্রিবিউটর আইডি কার্ড",
@@ -136,7 +136,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "শোক ও শ্রদ্ধাঞ্জলি",
     shortTag: "শ্রদ্ধাঞ্জলি",
     badges: ["গভীর শোক", "বিনম্র শ্রদ্ধাঞ্জলি", "ইন্না লিল্লাহি...", "স্মরণ ও দোয়া"],
-    layouts: ["dark-tribute-noir", "spotlight-dark", "quote-dark-glass", "fullbleed-gradient"],
+    layouts: ["dark-tribute-noir"],
     fonts: ["noto-serif-black", "tiro-bangla", "noto-sans-bold", "hind-siliguri-bold"],
     subtitles: [
       "ডার্ক নয়ার শ্রদ্ধাঞ্জলি ও শোক ফ্রেম",
@@ -150,7 +150,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "অভিনন্দন ও সাফল্য",
     shortTag: "অভিনন্দন",
     badges: ["অভিনন্দন", "গৌরবময় অর্জন", "সাফল্যের গল্প", "সেরা সম্মাননা"],
-    layouts: ["dark-congrats-trophy", "dark-luxe-birthday", "spotlight-dark", "story-pill-float", "quote-dark-glass"],
+    layouts: ["dark-congrats-trophy"],
     fonts: ["noto-sans-black", "baloo-da-heavy", "hind-siliguri-bold", "anek-bangla-bold"],
     subtitles: [
       "গোল্ডেন ট্রফি সাফল্য পোস্টার",
@@ -164,7 +164,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "জরুরি রক্তদান",
     shortTag: "রক্তদান",
     badges: ["O+ রক্তের প্রয়োজন", "A+ জরুরি রক্ত", "B+ রক্তদান আবেদন", "AB+ জরুরি সাহায্য"],
-    layouts: ["dark-blood-urgent", "spotlight-dark", "cyber-hud", "tv-lower-third"],
+    layouts: ["dark-blood-urgent"],
     fonts: ["noto-sans-black", "anek-bangla-bold", "hind-siliguri-bold", "baloo-da-heavy"],
     subtitles: [
       "হাই-ভিজিবিলিটি ডার্ক রক্তদান আবেদন",
@@ -178,7 +178,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "অতিথি ও স্পিকার",
     shortTag: "স্পিকার কার্ড",
     badges: ["লাইভ টক-শো", "গেস্ট স্পিকার", "কীনোট সেশন", "পডকাস্ট অতিথি"],
-    layouts: ["dark-speaker-stage", "dark-contributor-id", "quote-qa-split", "quote-dark-glass", "dark-event-poster"],
+    layouts: ["dark-speaker-stage"],
     fonts: ["noto-sans-black", "hind-siliguri-bold", "mina", "noto-serif-black"],
     subtitles: [
       "স্টেজ স্পটলাইট ডার্ক স্পিকার কার্ড",
@@ -192,7 +192,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "ক্যাম্পাস ও ইভেন্ট",
     shortTag: "ইভেন্ট কার্ড",
     badges: ["ক্যাম্পাস ইভেন্ট", "ওয়ার্কশপ ২০২৬", "সেমিনার", "ক্লাব ফেস্ট"],
-    layouts: ["dark-event-poster", "cyber-hud", "story-pill-float", "dark-speaker-stage", "glass-blur-card"],
+    layouts: ["dark-event-poster"],
     fonts: ["anek-bangla-bold", "baloo-da-2", "noto-sans-black", "space-grotesk"],
     subtitles: [
       "ডার্ক পিন্টারেস্ট ক্লাব ইভেন্ট ফ্লায়ার",
@@ -206,7 +206,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "নিয়োগ ও ভলান্টিয়ার",
     shortTag: "নিয়োগ কার্ড",
     badges: ["নিয়োগ বিজ্ঞপ্তি", "WE ARE HIRING", "ভলান্টিয়ার আবশ্যক", "ইন্টার্নশিপ কল"],
-    layouts: ["dark-hiring-grid", "cyber-hud", "dark-contributor-id", "spotlight-dark"],
+    layouts: ["dark-hiring-grid"],
     fonts: ["noto-sans-black", "hind-siliguri-bold", "anek-bangla-bold", "outfit"],
     subtitles: [
       "ব্লুপ্রিন্ট গ্রিড ডার্ক নিয়োগ কার্ড",
@@ -220,7 +220,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "জরুরি নোটিশ",
     shortTag: "নোটিশ কার্ড",
     badges: ["জরুরি নোটিশ", "অফিশিয়াল ঘোষণা", "সময়সূচি পরিবর্তন", "বিশেষ বিজ্ঞপ্তি"],
-    layouts: ["dark-hiring-grid", "dark-event-poster", "spotlight-dark", "tv-ticker", "cyber-hud"],
+    layouts: ["dark-official-notice"],
     fonts: ["noto-sans-black", "hind-siliguri-bold", "noto-serif-bold", "anek-bangla-bold"],
     subtitles: [
       "ডার্ক অফিসিয়াল অ্যানাউন্সমেন্ট ফ্রেম",
@@ -234,10 +234,10 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "ঈদ, জুমা ও দোয়া",
     shortTag: "ইসলামিক কার্ড",
     badges: ["জুমা মোবারক", "ঈদ মোবারক", "দৈনিক হাদিস", "রমজান স্পেশাল"],
-    layouts: ["arch-islamic", "dark-luxe-birthday", "spotlight-dark", "dark-congrats-trophy"],
+    layouts: ["dark-islamic-lantern"],
     fonts: ["noto-serif-black", "tiro-bangla", "alkatra", "hind-siliguri-bold"],
     subtitles: [
-      "গোল্ডেন মিনার আর্ক ডার্ক ইসলামিক কার্ড",
+      "গোল্ডেন মিনার ও লণ্ঠন ডার্ক কার্ড",
       "লাক্সারি জুমা ও ঈদ শুভেচ্ছা",
       "মিশরীয় জ্যামিতিক ডার্ক দোয়া পোস্টার",
       "এমারেল্ড-গোল্ড রমজান ফ্রেম",
@@ -248,7 +248,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "জাতীয় দিবস",
     shortTag: "জাতীয় দিবস",
     badges: ["একুশে ফেব্রুয়ারি", "স্বাধীনতা দিবস", "বিজয় দিবস", "পহেলা বৈশাখ"],
-    layouts: ["dark-congrats-trophy", "fullbleed-gradient", "dark-tribute-noir", "spotlight-dark"],
+    layouts: ["dark-national-emblem"],
     fonts: ["noto-serif-black", "noto-sans-black", "baloo-da-heavy", "tiro-bangla"],
     subtitles: [
       "ডার্ক শৈল্পিক জাতীয় দিবস পোস্টার",
@@ -262,7 +262,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "আগে বনাম এখন",
     shortTag: "তুলনা কার্ড",
     badges: ["আগে বনাম এখন", "তুলনামূলক চিত্র", "মুখোমুখি পরিসংখ্যান", "BEFORE / AFTER"],
-    layouts: ["versus-split", "split-vertical", "quote-qa-split", "dark-event-poster"],
+    layouts: ["dark-versus-vs"],
     fonts: ["noto-sans-black", "baloo-da-heavy", "hind-siliguri-bold", "oswald"],
     subtitles: [
       "স্প্লিট ডার্ক তুলনা ও বিশ্লেষণ কার্ড",
@@ -276,7 +276,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "আপনি জানেন কি?",
     shortTag: "অজানা তথ্য",
     badges: ["আপনি জানেন কি?", "অবাক করা তথ্য", "বিজ্ঞান ও বিশ্ব", "ফান ফ্যাক্ট"],
-    layouts: ["dark-did-you-know", "spotlight-dark", "glass-blur-card", "cyber-hud"],
+    layouts: ["dark-did-you-know"],
     fonts: ["anek-bangla-bold", "hind-siliguri-bold", "noto-sans-black", "mina"],
     subtitles: [
       "ভাইরাল ডার্ক কিউরিওসিটি ফ্যাক্ট কার্ড",
@@ -290,7 +290,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "কুইজ ও পোল",
     shortTag: "কুইজ ও পোল",
     badges: ["আজকের কুইজ", "আপনার মতামত", "জরিপ ও পোল", "সঠিক উত্তর কী?"],
-    layouts: ["dark-quiz-poll", "dark-did-you-know", "cyber-hud", "spotlight-dark"],
+    layouts: ["dark-quiz-poll"],
     fonts: ["noto-sans-black", "baloo-da-2", "hind-siliguri-bold", "anek-bangla-bold"],
     subtitles: [
       "ডার্ক ইন্টারঅ্যাক্টিভ অপশন পোল কার্ড",
@@ -304,7 +304,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "তালিকা ও বুলেট",
     shortTag: "তালিকা কার্ড",
     badges: ["৫টি গুরুত্বপূর্ণ তথ্য", "টপ লিস্ট", "সংক্ষেপে মূল পয়েন্ট", "টিপস ও গাইড"],
-    layouts: ["dark-hiring-grid", "dark-did-you-know", "glass-blur-card", "spotlight-dark"],
+    layouts: ["dark-listicle-points"],
     fonts: ["hind-siliguri-bold", "noto-sans-black", "anek-bangla-bold", "mina"],
     subtitles: [
       "ডার্ক ইনফোগ্রাফিক লিস্টিকল কার্ড",
@@ -318,7 +318,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "বই ও মুভি রিভিউ",
     shortTag: "রিভিউ কার্ড",
     badges: ["মুভি রিভিউ", "বই আলোচনা", "নাটক রিভিউ", "রেটিং ৪.৮/৫"],
-    layouts: ["dark-review-stars", "quote-dark-glass", "duotone-poster", "spotlight-dark"],
+    layouts: ["dark-review-stars"],
     fonts: ["noto-serif-black", "tiro-bangla", "hind-siliguri-bold", "playfair"],
     subtitles: [
       "সিনেম্যাটিক ডার্ক ৫-স্টার রিভিউ কার্ড",
@@ -332,7 +332,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "টুইট ও থ্রেড",
     shortTag: "টুইট কার্ড",
     badges: ["ভাইরাল থ্রেড", "ভেরিফায়েড পোস্ট", "সোশ্যাল নোট", "X / THREAD"],
-    layouts: ["quote-dark-glass", "dark-review-stars", "dark-contributor-id", "story-pill-float"],
+    layouts: ["dark-social-tweet"],
     fonts: ["hind-siliguri-bold", "plus-jakarta", "noto-sans-bold", "anek-bangla-bold"],
     subtitles: [
       "ডার্ক এক্স / টুইট ভেরিফায়েড কার্ড",
@@ -347,7 +347,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "ক্রেতার রিভিউ",
     shortTag: "কাস্টমার রিভিউ",
     badges: ["ভেরিফায়েড রিভিউ", "ক্রেতার সন্তুষ্টি", "৫-স্টার ফিডব্যাক", "রিয়েল বায়ার"],
-    layouts: ["dark-review-stars", "quote-dark-glass", "dark-contributor-id", "glass-blur-card"],
+    layouts: ["dark-review-stars"],
     fonts: ["hind-siliguri-bold", "noto-sans-black", "anek-bangla-bold", "baloo-da-2"],
     subtitles: [
       "এফ-কমার্স ডার্ক ৫-স্টার টেস্টিমোনিয়াল",
@@ -361,7 +361,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "অফার ও ডিসকাউন্ট",
     shortTag: "অফার ও সেল",
     badges: ["৫০% ফ্ল্যাশ সেল", "মেগা অফার", "সীমিত সময়ের ছাড়", "স্পেশাল ডিল"],
-    layouts: ["dark-offer-promo", "story-pill-float", "diagonal-ribbon", "cyber-hud", "spotlight-dark"],
+    layouts: ["dark-offer-promo"],
     fonts: ["noto-sans-black", "baloo-da-heavy", "anek-bangla-bold", "oswald"],
     subtitles: [
       "সাইবার নিয়োন ডার্ক ফ্ল্যাশ সেল ফ্লায়ার",
@@ -375,7 +375,7 @@ const BLUEPRINTS: CategoryBlueprint[] = [
     category: "বাজারদর ও রেট",
     shortTag: "রেট আপডেট",
     badges: ["আজকের স্বর্ণের দাম", "ডলার ও রিয়াল রেট", "কাঁচাবাজার আপডেট", "শেয়ার ও ক্রিপ্টো"],
-    layouts: ["dark-hiring-grid", "cyber-hud", "tv-ticker", "dark-offer-promo", "spotlight-dark"],
+    layouts: ["dark-market-ticker"],
     fonts: ["noto-sans-black", "hind-siliguri-bold", "space-grotesk", "anek-bangla-bold"],
     subtitles: [
       "ডার্ক ফিনটেক টিকার বাজারদর কার্ড",

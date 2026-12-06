@@ -36,6 +36,77 @@ export const VERIFIED_NEWS_PHOTOS = {
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Football_in_Bloomington%2C_Indiana%2C_1995.jpg/960px-Football_in_Bloomington%2C_Indiana%2C_1995.jpg",
   press_news:
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/NYTimes-Page1-11-11-1918.jpg/960px-NYTimes-Page1-11-11-1918.jpg",
+  birthday_candles:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Happy_birthday_candles_%28Unsplash%29.jpg/960px-Happy_birthday_candles_%28Unsplash%29.jpg",
+  birthday_dark_cake:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Cake_in_the_dark.jpg/960px-Cake_in_the_dark.jpg",
+  blood_lab:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Tube_blood_banking.JPG/960px-Tube_blood_banking.JPG",
+  graduation_win:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Graduation_Celebration.jpg/960px-Graduation_Celebration.jpg",
+  luxury_watch:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/DFC_4360_A_display_of_rugged_wristwatches_neatly_arranged_on_a_wooden_stand_ready_for_shoppers_to_try_on.jpg/960px-DFC_4360_A_display_of_rugged_wristwatches_neatly_arranged_on_a_wooden_stand_ready_for_shoppers_to_try_on.jpg",
+  cinema_stage:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/1925_-_Nedson_Theater_Allentown_PA.jpg/960px-1925_-_Nedson_Theater_Allentown_PA.jpg",
+} as const;
+
+// Zero-fail bespoke dark luxury SVG artworks matched strictly per category
+function makeSvgDataUri(svg: string): string {
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+export const CATEGORY_DARK_ART = {
+  birthday_luxe: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <defs><radialGradient id="g" cx="50%" cy="42%" r="55%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.38"/><stop offset="100%" stop-color="#07070b" stop-opacity="1"/></radialGradient></defs>
+    <rect width="800" height="800" fill="#07070b"/><rect width="800" height="800" fill="url(#g)"/>
+    <circle cx="170" cy="180" r="5" fill="#fde047" opacity="0.8"/><circle cx="640" cy="210" r="6" fill="#fb7185" opacity="0.8"/><circle cx="590" cy="610" r="4" fill="#38bdf8" opacity="0.7"/><circle cx="210" cy="590" r="5" fill="#fde047" opacity="0.7"/>
+    <rect x="250" y="450" width="300" height="125" rx="22" fill="#18181b" stroke="#f59e0b" stroke-width="4"/>
+    <rect x="295" y="345" width="210" height="105" rx="18" fill="#27272a" stroke="#fde047" stroke-width="3"/>
+    <path d="M295 378 Q330 400 365 378 T435 378 T505 378" fill="none" stroke="#f59e0b" stroke-width="5"/>
+    <rect x="355" y="255" width="16" height="90" rx="5" fill="#fde047"/><rect x="392" y="242" width="16" height="103" rx="5" fill="#fb7185"/><rect x="429" y="255" width="16" height="90" rx="5" fill="#fde047"/>
+    <ellipse cx="363" cy="236" rx="9" ry="15" fill="#f59e0b"/><ellipse cx="400" cy="222" rx="10" ry="17" fill="#fbbf24"/><ellipse cx="437" cy="236" rx="9" ry="15" fill="#f59e0b"/>
+  </svg>`),
+  tribute_noir: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <defs><radialGradient id="t" cx="50%" cy="38%" r="55%"><stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.28"/><stop offset="100%" stop-color="#050507" stop-opacity="1"/></radialGradient></defs>
+    <rect width="800" height="800" fill="#050507"/><rect width="800" height="800" fill="url(#t)"/>
+    <circle cx="400" cy="360" r="190" fill="none" stroke="#52525b" stroke-width="2" stroke-dasharray="6 8"/>
+    <rect x="372" y="360" width="56" height="210" rx="12" fill="#e4e4e7"/>
+    <ellipse cx="400" cy="322" rx="18" ry="34" fill="#f59e0b"/><ellipse cx="400" cy="328" rx="9" ry="18" fill="#fef08a"/>
+    <path d="M290 610 H510" stroke="#3f3f46" stroke-width="3"/>
+  </svg>`),
+  blood_pulse: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <defs><radialGradient id="b" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#e11d48" stop-opacity="0.45"/><stop offset="100%" stop-color="#090507" stop-opacity="1"/></radialGradient></defs>
+    <rect width="800" height="800" fill="#090507"/><rect width="800" height="800" fill="url(#b)"/>
+    <path d="M400 175 C400 175 535 350 535 460 A135 135 0 1 1 265 460 C265 350 400 175 400 175 Z" fill="#e11d48" stroke="#fda4af" stroke-width="5"/>
+    <path d="M120 465 H275 L315 395 L360 530 L405 425 L445 465 H680" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  </svg>`),
+  islamic_crescent: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <defs><radialGradient id="m" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#d97706" stop-opacity="0.35"/><stop offset="100%" stop-color="#04120f" stop-opacity="1"/></radialGradient></defs>
+    <rect width="800" height="800" fill="#04120f"/><rect width="800" height="800" fill="url(#m)"/>
+    <path d="M460 225 A155 155 0 1 0 540 465 A120 120 0 1 1 460 225 Z" fill="#fbbf24"/>
+    <polygon points="560,255 572,288 606,288 578,308 589,341 560,321 531,341 542,308 514,288 548,288" fill="#fde047"/>
+    <path d="M140 650 Q400 500 660 650 L660 720 L140 720 Z" fill="#062822" stroke="#d97706" stroke-width="3"/>
+  </svg>`),
+  national_heritage: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <defs><radialGradient id="n" cx="50%" cy="42%" r="50%"><stop offset="0%" stop-color="#ef4444" stop-opacity="0.45"/><stop offset="100%" stop-color="#041812" stop-opacity="1"/></radialGradient></defs>
+    <rect width="800" height="800" fill="#041812"/><rect width="800" height="800" fill="url(#n)"/>
+    <circle cx="400" cy="365" r="175" fill="#dc2626"/>
+    <rect x="275" y="470" width="25" height="165" fill="#f8fafc"/><rect x="330" y="395" width="32" height="240" fill="#f8fafc"/><rect x="385" y="340" width="38" height="295" fill="#ffffff"/><rect x="445" y="395" width="32" height="240" fill="#f8fafc"/><rect x="502" y="470" width="25" height="165" fill="#f8fafc"/>
+    <rect x="230" y="635" width="340" height="18" rx="6" fill="#e2e8f0"/>
+  </svg>`),
+  offer_deal: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <defs><radialGradient id="o" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#6366f1" stop-opacity="0.42"/><stop offset="100%" stop-color="#07070c" stop-opacity="1"/></radialGradient></defs>
+    <rect width="800" height="800" fill="#07070c"/><rect width="800" height="800" fill="url(#o)"/>
+    <rect x="230" y="250" width="340" height="300" rx="34" fill="#111118" stroke="#818cf8" stroke-width="5" transform="rotate(-6 400 400)"/>
+    <text x="400" y="400" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-weight="900" font-size="112">50%</text>
+    <text x="400" y="470" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="40">FLASH SALE</text>
+  </svg>`),
+  market_chart: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <rect width="800" height="800" fill="#050b12"/>
+    <path d="M80 620 L720 620" stroke="#1e293b" stroke-width="3"/><path d="M80 460 L720 460" stroke="#1e293b" stroke-width="2"/><path d="M80 300 L720 300" stroke="#1e293b" stroke-width="2"/>
+    <rect x="150" y="450" width="46" height="120" rx="8" fill="#10b981"/><rect x="250" y="380" width="46" height="160" rx="8" fill="#10b981"/><rect x="350" y="410" width="46" height="110" rx="8" fill="#ef4444"/><rect x="450" y="300" width="46" height="220" rx="8" fill="#10b981"/><rect x="550" y="210" width="46" height="270" rx="8" fill="#34d399"/>
+    <polyline points="170,420 270,350 370,390 470,275 575,180" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`),
 } as const;
 
 interface SampleEntry {
@@ -413,20 +484,29 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
     {
       headline: "আগামীর প্রতিটি দিন হোক আনন্দ, সুস্বাস্থ্য ও অসীম সাফল্যে উজ্জ্বল — শুভ জন্মদিন!",
       highlightedWords: [9, 10],
-      portalName: "নিউজ স্টুডিও",
+      portalName: "শুভেচ্ছান্তে",
       websiteUrl: "photocard.studio",
-      imageSrc: VERIFIED_NEWS_PHOTOS.speaker,
+      imageSrc: CATEGORY_DARK_ART.birthday_luxe,
       quoteSpeaker: "তানভীর আহমেদ",
       quoteRole: "শুভ জন্মদিন · আজ বিশেষ দিন",
     },
     {
       headline: "শুভ জন্মদিন! ভালোবাসা ও সৃজনশীলতায় ভরে উঠুক তোমার আগামীর পথচলা",
       highlightedWords: [0, 1],
-      portalName: "ফটোকার্ড স্টুডিও",
+      portalName: "সবার ভালোবাসা",
       websiteUrl: "photocard.studio",
-      imageSrc: VERIFIED_NEWS_PHOTOS.du_campus,
+      imageSrc: VERIFIED_NEWS_PHOTOS.birthday_dark_cake,
       quoteSpeaker: "নুসরাত জাহান",
-      quoteRole: "বন্ধু ও সহকর্মীদের পক্ষ থেকে",
+      quoteRole: "পরিবার ও বন্ধুদের পক্ষ থেকে",
+    },
+    {
+      headline: "হাজার বছরের শুভেচ্ছা! সুস্থ ও আনন্দময় কাটুক জীবনের প্রতিটি নতুন অধ্যায়",
+      highlightedWords: [0, 1],
+      portalName: "উইশ বক্স",
+      websiteUrl: "photocard.studio",
+      imageSrc: VERIFIED_NEWS_PHOTOS.birthday_candles,
+      quoteSpeaker: "রাফিউজ্জামান রাহাত",
+      quoteRole: "জন্মদিনের উষ্ণ শুভেচ্ছা",
     },
   ],
   "কন্ট্রিবিউটর ও টিম": [
@@ -444,7 +524,7 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
       highlightedWords: [1, 2],
       portalName: "প্রথম আলো",
       websiteUrl: "prothomalo.com",
-      imageSrc: VERIFIED_NEWS_PHOTOS.du_campus,
+      imageSrc: VERIFIED_NEWS_PHOTOS.graduation_win,
       quoteSpeaker: "সাদিয়া ইসলাম",
       quoteRole: "কমিউনিটি অ্যাম্বাসেডর",
     },
@@ -453,20 +533,29 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
     {
       headline: "ইন্না লিল্লাহি ওয়া ইন্না ইলাইহি রাজিউন — তাঁর অবদান চিরস্মরণীয় হয়ে থাকবে",
       highlightedWords: [5, 6],
-      portalName: "দৈনিক ইত্তেফাক",
-      websiteUrl: "ittefaq.com.bd",
-      imageSrc: VERIFIED_NEWS_PHOTOS.mosque,
+      portalName: "শোকবার্তা",
+      websiteUrl: "tribute.bd",
+      imageSrc: CATEGORY_DARK_ART.tribute_noir,
       quoteSpeaker: "বরেণ্য শিক্ষাবিদ ও লেখক",
       quoteRole: "গভীর শোক ও বিনম্র শ্রদ্ধা",
+    },
+    {
+      headline: "তাঁর প্রয়াণে আমরা শোকাহত — মহান আল্লাহ তাঁকে জান্নাতুল ফেরদৌস দান করুন",
+      highlightedWords: [3, 6],
+      portalName: "শ্রদ্ধাঞ্জলি",
+      websiteUrl: "tribute.bd",
+      imageSrc: VERIFIED_NEWS_PHOTOS.mosque,
+      quoteSpeaker: "বীর মুক্তিযোদ্ধা ও সমাজসেবক",
+      quoteRole: "বিনম্র শ্রদ্ধা ও দোয়া",
     },
   ],
   "অভিনন্দন ও সাফল্য": [
     {
       headline: "বিসিএস ও জাতীয় মেধাতালিকায় কৃতিত্বপূর্ণ সাফল্যের জন্য আন্তরিক অভিনন্দন ও শুভকামনা",
       highlightedWords: [3, 6],
-      portalName: "কালের কণ্ঠ",
-      websiteUrl: "kalerkantho.com",
-      imageSrc: VERIFIED_NEWS_PHOTOS.du_campus,
+      portalName: "ক্যাম্পাস স্টুডিও",
+      websiteUrl: "congrats.bd",
+      imageSrc: VERIFIED_NEWS_PHOTOS.graduation_win,
       quoteSpeaker: "সাব্বির রহমান",
       quoteRole: "জাতীয় সম্মাননা অর্জন ২০২৬",
     },
@@ -477,17 +566,26 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
       highlightedWords: [5, 6],
       portalName: "ব্লাড পার্টনার",
       websiteUrl: "bloodpartner.com",
-      imageSrc: VERIFIED_NEWS_PHOTOS.dhaka_city,
+      imageSrc: CATEGORY_DARK_ART.blood_pulse,
       quoteSpeaker: "০১৭XX-XXXXXX",
       quoteRole: "ঢাকা মেডিকেল কলেজ হাসপাতাল",
+    },
+    {
+      headline: "জরুরি ভিত্তিতে A+ পজিটিভ রক্ত প্রয়োজন — আপনার একটি দান বাঁচাতে পারে প্রাণ",
+      highlightedWords: [2, 3],
+      portalName: "সেভ লাইফ",
+      websiteUrl: "bloodpartner.com",
+      imageSrc: VERIFIED_NEWS_PHOTOS.blood_lab,
+      quoteSpeaker: "০১৮XX-XXXXXX",
+      quoteRole: "কুর্মিটোলা জেনারেল হাসপাতাল",
     },
   ],
   "অতিথি ও স্পিকার": [
     {
       headline: "আধুনিক ডিজিটাল সাংবাদিকতা ও এআই যুগ নিয়ে আজ রাত ৯টায় বিশেষ লাইভ টক-শো",
       highlightedWords: [4, 5],
-      portalName: "যমুনা টিভি",
-      websiteUrl: "jamuna.tv",
+      portalName: "টক-শো স্টুডিও",
+      websiteUrl: "livepodcast.bd",
       imageSrc: VERIFIED_NEWS_PHOTOS.speaker,
       quoteSpeaker: "অধ্যাপক ড. মুহাম্মদ ইউনূস",
       quoteRole: "প্রধান আলোচক · লাইভ সেশন",
@@ -497,8 +595,8 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
     {
       headline: "বিশ্ববিদ্যালয় মিলনায়তনে শুরু হচ্ছে দুই দিনব্যাপী ন্যাশনাল টেক হ্যাকাথন ও ক্যারিয়ার ফেস্ট",
       highlightedWords: [5, 6],
-      portalName: "ঢাকা পোস্ট",
-      websiteUrl: "dhakapost.com",
+      portalName: "ক্যাম্পাস ইভেন্ট",
+      websiteUrl: "campusevent.bd",
       imageSrc: VERIFIED_NEWS_PHOTOS.du_campus,
     },
   ],
@@ -506,8 +604,8 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
     {
       headline: "ক্যাম্পাস প্রতিনিধি ও গ্রাফিক্স ডিজাইনার পদে আকর্ষণীয় বেতনে নতুন নিয়োগ চলছে",
       highlightedWords: [0, 1],
-      portalName: "নিউজ স্টুডিও",
-      websiteUrl: "photocard.studio",
+      portalName: "ক্যারিয়ার ডেস্ক",
+      websiteUrl: "careers.bd",
       imageSrc: VERIFIED_NEWS_PHOTOS.tech_ai,
     },
   ],
@@ -515,9 +613,9 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
     {
       headline: "অনিবার্য কারণবশত আগামীকালের সকল ক্লাস ও অফিসিয়াল কার্যক্রম অনলাইন মোডে চলবে",
       highlightedWords: [5, 6],
-      portalName: "বিশ্ববিদ্যালয় ডেস্ক",
-      websiteUrl: "campus.edu.bd",
-      imageSrc: VERIFIED_NEWS_PHOTOS.parliament,
+      portalName: "অফিশিয়াল নোটিশ",
+      websiteUrl: "notice.edu.bd",
+      imageSrc: VERIFIED_NEWS_PHOTOS.du_campus,
     },
   ],
   "ঈদ, জুমা ও দোয়া": [
@@ -526,6 +624,13 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
       highlightedWords: [0, 1],
       portalName: "ইসলামিক ডেস্ক",
       websiteUrl: "islamiccard.bd",
+      imageSrc: CATEGORY_DARK_ART.islamic_crescent,
+    },
+    {
+      headline: "ঈদ মোবারক — ত্যাগের মহিমায় ও আনন্দে ভরে উঠুক সবার প্রতিটি ঘর",
+      highlightedWords: [0, 1],
+      portalName: "ঈদ শুভেচ্ছা",
+      websiteUrl: "islamiccard.bd",
       imageSrc: VERIFIED_NEWS_PHOTOS.mosque,
     },
   ],
@@ -533,8 +638,15 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
     {
       headline: "মহান শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবসে সকল ভাষা শহীদের প্রতি গভীর শ্রদ্ধা",
       highlightedWords: [0, 1],
-      portalName: "প্রথম আলো",
-      websiteUrl: "prothomalo.com",
+      portalName: "জাতীয় শ্রদ্ধাঞ্জলি",
+      websiteUrl: "bangladesh.gov.bd",
+      imageSrc: CATEGORY_DARK_ART.national_heritage,
+    },
+    {
+      headline: "গৌরবময় স্বাধীনতা ও বিজয়ের চেতনায় গড়ে উঠুক সমৃদ্ধ আগামীর বাংলাদেশ",
+      highlightedWords: [1, 3],
+      portalName: "বিজয় ডেস্ক",
+      websiteUrl: "bangladesh.gov.bd",
       imageSrc: VERIFIED_NEWS_PHOTOS.parliament,
     },
   ],
@@ -542,8 +654,8 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
     {
       headline: "মেট্রোরেল চালুর আগে ও পরের ঢাকা: বদলে যাওয়া নগর যাতায়াতের তুলনামূলক চিত্র",
       highlightedWords: [2, 4],
-      portalName: "সময় টিভি",
-      websiteUrl: "somoynews.tv",
+      portalName: "তুলনা স্টুডিও",
+      websiteUrl: "compare.bd",
       imageSrc: VERIFIED_NEWS_PHOTOS.metro_rail,
     },
   ],
@@ -551,8 +663,8 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
     {
       headline: "বিশ্বের বৃহত্তম ম্যানগ্রোভ বন সুন্দরবনের ৬০ শতাংশেরও বেশি বাংলাদেশের ভূখণ্ডে অবস্থিত",
       highlightedWords: [1, 2],
-      portalName: "বিজ্ঞান পত্রিকা",
-      websiteUrl: "sciencebd.net",
+      portalName: "নলেজ ফ্যাক্টস",
+      websiteUrl: "facts.bd",
       imageSrc: VERIFIED_NEWS_PHOTOS.tea_garden,
     },
   ],
@@ -582,9 +694,18 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
       highlightedWords: [0, 1],
       portalName: "সিনে রিভিউ",
       websiteUrl: "reviewbd.com",
-      imageSrc: VERIFIED_NEWS_PHOTOS.books,
+      imageSrc: VERIFIED_NEWS_PHOTOS.cinema_stage,
       quoteSpeaker: "রেটিং: ৪.৮ / ৫.০",
       quoteRole: "মাস্ট ওয়াচ · দর্শক ও সমালোচক প্রশংসিত",
+    },
+    {
+      headline: "একজন পাঠকের চোখে সমসাময়িক সাহিত্যের অন্যতম সেরা ও গভীর অনুভূতির বই",
+      highlightedWords: [4, 5],
+      portalName: "বুক ক্লাব",
+      websiteUrl: "bookreview.bd",
+      imageSrc: VERIFIED_NEWS_PHOTOS.books,
+      quoteSpeaker: "রেটিং: ৪.৯ / ৫.০",
+      quoteRole: "বই আলোচনা · পাঠক প্রিয়",
     },
   ],
   "টুইট ও থ্রেড": [
@@ -604,25 +725,39 @@ const CATEGORY_SAMPLES: Record<string, SampleEntry[]> = {
       highlightedWords: [3, 4],
       portalName: "শপ ট্রাস্ট",
       websiteUrl: "shopbd.com",
-      imageSrc: VERIFIED_NEWS_PHOTOS.airport,
+      imageSrc: VERIFIED_NEWS_PHOTOS.luxury_watch,
       quoteSpeaker: "রাইসা তাবাসসুম",
       quoteRole: "ভেরিফায়েড ক্রেতা · ★★★★★",
     },
   ],
   "অফার ও ডিসকাউন্ট": [
     {
-      headline: "উইন্টার মেগা ফ্ল্যাশ সেল! সব কালেকশনে ৫০% পর্যন্ত বিশেষ ছাড় শুধু আজকের জন্য",
+      headline: "উইন্টার মেগা ফ্ল্যাশ সেল! সব প্রিমিয়াম কালেকশনে ৫০% পর্যন্ত ছাড় শুধু আজকের জন্য",
       highlightedWords: [4, 5],
       portalName: "স্টোর ডিল",
       websiteUrl: "shopnow.bd",
-      imageSrc: VERIFIED_NEWS_PHOTOS.dhaka_city,
+      imageSrc: CATEGORY_DARK_ART.offer_deal,
+    },
+    {
+      headline: "প্রিমিয়াম ঘড়ি ও এক্সেসরিজে স্পেশাল অফার — সীমিত স্টকের জন্য অর্ডার করুন এখনই",
+      highlightedWords: [3, 4],
+      portalName: "লাক্স শপ",
+      websiteUrl: "shopnow.bd",
+      imageSrc: VERIFIED_NEWS_PHOTOS.luxury_watch,
     },
   ],
   "বাজারদর ও রেট": [
     {
       headline: "আজকের বাজার আপডেট: ২২ ক্যারেট স্বর্ণ ও বৈদেশিক মুদ্রার সর্বশেষ বিনিময় হার",
       highlightedWords: [3, 4],
-      portalName: "অর্থ-বাণিজ্য",
+      portalName: "মার্কেট ডেস্ক",
+      websiteUrl: "marketbd.com",
+      imageSrc: CATEGORY_DARK_ART.market_chart,
+    },
+    {
+      headline: "আন্তর্জাতিক মুদ্রাবাজারে ডলার, ইউরো ও রিয়ালের আজকের ব্যাংকিং ও খোলাবাজারের রেট",
+      highlightedWords: [2, 4],
+      portalName: "ফিনটেক ডেস্ক",
       websiteUrl: "marketbd.com",
       imageSrc: VERIFIED_NEWS_PHOTOS.economy,
     },

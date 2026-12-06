@@ -94,7 +94,14 @@ export type CardLayoutKind =
   | "dark-did-you-know"
   | "dark-quiz-poll"
   | "dark-review-stars"
-  | "dark-offer-promo";
+  | "dark-offer-promo"
+  | "dark-islamic-lantern"
+  | "dark-official-notice"
+  | "dark-national-emblem"
+  | "dark-listicle-points"
+  | "dark-social-tweet"
+  | "dark-market-ticker"
+  | "dark-versus-vs";
 
 export type BgTextureKind =
   | "clean"

@@ -3,19 +3,26 @@
 import React from "react";
 import {
   Award,
+  BellRing,
   Briefcase,
   Cake,
   CheckCircle2,
   Droplet,
   Flame,
+  Heart,
   HelpCircle,
+  ListChecks,
+  MessageCircle,
   Mic,
+  MoonStar,
   Play,
   Quote,
   Radio,
+  Repeat2,
   Sparkles,
   Star,
   Tag,
+  TrendingUp,
   Trophy,
 } from "lucide-react";
 import { getFontById } from "@/data/fonts";
@@ -2317,8 +2324,103 @@ export const CardCanvas = React.memo(function CardCanvas({
           </div>
         );
 
-      // 35. Pinterest Dark Luxury Birthday Halo
-      case "dark-luxe-birthday":
+      // 35. Pinterest Dark Luxury Birthday Halo (3 Composition Modes)
+      case "dark-luxe-birthday": {
+        const bdayMode = tpl.popularRank % 3;
+        if (bdayMode === 1) {
+          return (
+            <div
+              style={{
+                ...surfaceStyle(primary),
+                backgroundImage: `radial-gradient(circle at 50% 25%, ${secondary}40 0%, transparent 58%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+              }}
+              className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+            >
+              <div
+                aria-hidden
+                style={{ color: secondary }}
+                className="pointer-events-none absolute top-14 inset-x-0 text-center text-[140px] font-black tracking-widest opacity-[0.07] select-none"
+              >
+                BIRTHDAY
+              </div>
+              <div className="relative z-10 flex items-center justify-between">
+                <span
+                  style={{ borderColor: `${secondary}88`, color: tpl.palette.highlight }}
+                  className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full border-2 text-[21px] font-black"
+                >
+                  <Cake className="w-5 h-5" />
+                  {project.categoryBadge || "শুভ জন্মদিন"}
+                </span>
+                {renderLogo(true)}
+              </div>
+              <div className="relative z-10 my-5 flex-1 min-h-0 flex flex-col gap-5">
+                <div
+                  style={{ borderColor: secondary, boxShadow: `0 25px 65px -15px ${secondary}55` }}
+                  className="flex-1 min-h-0 rounded-t-[260px] rounded-b-[28px] overflow-hidden border-[5px] bg-zinc-950"
+                >
+                  {renderPhoto()}
+                </div>
+                <div className="text-center space-y-2">
+                  <div style={{ color: tpl.palette.highlight }} className="text-[32px] font-black">
+                    ✦ {project.quoteSpeaker || "প্রিয় মানুষ"} ✦
+                  </div>
+                  {renderHeadline("#ffffff", 44, "center")}
+                </div>
+              </div>
+              <div className="relative z-10 pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
+            </div>
+          );
+        }
+        if (bdayMode === 2) {
+          return (
+            <div
+              style={{
+                ...surfaceStyle(primary),
+                backgroundImage: `radial-gradient(circle at 80% 30%, ${secondary}3a 0%, transparent 50%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+              }}
+              className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+            >
+              <div className="flex items-center justify-between">
+                <div
+                  style={{ backgroundColor: secondary, color: getContrastText(secondary) }}
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-[22px] font-black shadow-lg"
+                >
+                  <Cake className="w-5 h-5" />
+                  {project.categoryBadge || "জন্মদিন স্পেশাল"}
+                </div>
+                {renderLogo(true)}
+              </div>
+              <div className="my-5 flex-1 min-h-0 grid grid-cols-12 gap-6 items-stretch">
+                <div
+                  style={{ borderColor: `${secondary}88` }}
+                  className={`col-span-6 ${photoRadius} overflow-hidden border-[4px] bg-zinc-950 shadow-2xl`}
+                >
+                  {renderPhoto()}
+                </div>
+                <div className="col-span-6 rounded-3xl bg-white/[0.05] border border-white/15 p-7 flex flex-col justify-between">
+                  <div className="space-y-1">
+                    <span style={{ color: secondary }} className="text-[19px] font-extrabold uppercase tracking-widest">
+                      HAPPY BIRTHDAY
+                    </span>
+                    <div className="text-[34px] font-black text-white leading-tight">
+                      {project.quoteSpeaker || "প্রিয় মানুষ"}
+                    </div>
+                    {project.quoteRole && (
+                      <div style={{ color: tpl.palette.highlight }} className="text-[20px] font-semibold">
+                        {project.quoteRole}
+                      </div>
+                    )}
+                  </div>
+                  <div className="my-auto py-3">
+                    {renderHeadline("#ffffff", 42, "left")}
+                  </div>
+                  <div className="text-[20px] text-white/75 font-bold">{project.dateText}</div>
+                </div>
+              </div>
+              <div className="pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
+            </div>
+          );
+        }
         return (
           <div
             style={{
@@ -2387,6 +2489,7 @@ export const CardCanvas = React.memo(function CardCanvas({
             </div>
           </div>
         );
+      }
 
       // 36. Dark Glass Contributor / Team Member Spotlight Card
       case "dark-contributor-id":
@@ -2888,7 +2991,7 @@ export const CardCanvas = React.memo(function CardCanvas({
           </div>
         );
 
-      // 46. Cyber-Luxe Dark Flash Sale / Offer Promo Poster
+      // 46. Cyber-Luxe Dark Flash Sale / Offer Promo Poster (with Giant SALE Watermark Variant)
       case "dark-offer-promo":
         return (
           <div
@@ -2898,7 +3001,14 @@ export const CardCanvas = React.memo(function CardCanvas({
             }}
             className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
           >
-            <div className="flex items-center justify-between">
+            <div
+              aria-hidden
+              style={{ color: secondary }}
+              className="pointer-events-none absolute -top-6 inset-x-0 text-center text-[210px] font-black tracking-tight opacity-[0.07] select-none"
+            >
+              {tpl.popularRank % 2 === 0 ? "OFFER" : "SALE"}
+            </div>
+            <div className="relative z-10 flex items-center justify-between">
               <div
                 style={{
                   backgroundColor: secondary,
@@ -2913,7 +3023,7 @@ export const CardCanvas = React.memo(function CardCanvas({
               {renderLogo(true)}
             </div>
 
-            <div className="my-5 flex-1 min-h-0 flex flex-col gap-5">
+            <div className="relative z-10 my-5 flex-1 min-h-0 flex flex-col gap-5">
               <div
                 style={{
                   borderColor: secondary,
@@ -2926,6 +3036,308 @@ export const CardCanvas = React.memo(function CardCanvas({
               </div>
 
               <div>{renderHeadline("#ffffff", 50, "center")}</div>
+            </div>
+
+            <div className="relative z-10 pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 47. Dark Luxury Islamic Crescent & Moorish Arch (ZERO Birthday Cake!)
+      case "dark-islamic-lantern":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(circle at 50% 18%, ${secondary}44 0%, transparent 56%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div
+              style={{ borderColor: `${secondary}55` }}
+              className="pointer-events-none absolute inset-4 rounded-[36px] border-2"
+            />
+            <div className="relative z-10 flex items-center justify-between px-2">
+              <div
+                style={{
+                  backgroundColor: `${secondary}24`,
+                  borderColor: `${secondary}88`,
+                  color: tpl.palette.highlight,
+                }}
+                className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border text-[22px] font-black"
+              >
+                <MoonStar className="w-6 h-6" />
+                {project.categoryBadge || "জুমা মোবারক"}
+              </div>
+              {renderLogo(true)}
+            </div>
+
+            <div className="relative z-10 my-5 flex-1 min-h-0 flex flex-col gap-5 px-2">
+              <div
+                style={{
+                  borderColor: secondary,
+                  boxShadow: `0 0 60px -15px ${secondary}55`,
+                }}
+                className="flex-1 min-h-0 rounded-t-[320px] rounded-b-[28px] overflow-hidden border-[5px] bg-zinc-950"
+              >
+                {renderPhoto()}
+              </div>
+              <div className="px-2">{renderHeadline("#ffffff", 48, "center")}</div>
+            </div>
+
+            <div className="relative z-10 px-2 pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 48. Dark Official Notice & Urgent Announcement Board (Megaphone/Bell)
+      case "dark-official-notice":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(circle at 12% 15%, ${secondary}38 0%, transparent 50%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              <div
+                style={{ backgroundColor: secondary, color: getContrastText(secondary) }}
+                className="inline-flex items-center gap-2.5 px-5 py-2 rounded-xl text-[22px] font-black shadow-lg"
+              >
+                <BellRing className="w-5 h-5" />
+                {project.categoryBadge || "জরুরি নোটিশ"}
+              </div>
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 rounded-3xl bg-white/[0.05] border border-white/15 p-7 flex flex-col justify-between gap-5">
+              <div
+                style={{ borderLeftColor: secondary }}
+                className="border-l-[7px] pl-6 py-1"
+              >
+                {renderHeadline("#ffffff", 48, "left")}
+              </div>
+              <div
+                style={{ borderColor: "rgba(255,255,255,0.2)" }}
+                className={`flex-1 min-h-0 ${photoRadius} overflow-hidden border-2 bg-zinc-950`}
+              >
+                {renderPhoto()}
+              </div>
+              <div className="flex items-center justify-between text-[21px] text-white/75 font-bold">
+                <span>প্রকাশের তারিখ: {project.dateText}</span>
+                <span style={{ color: tpl.palette.highlight }}>{project.portalName}</span>
+              </div>
+            </div>
+
+            <div className="pt-2">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 49. Full-Color Dark National & Cultural Day Emblem Card (No grayscale!)
+      case "dark-national-emblem":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(circle at 50% 35%, ${secondary}45 0%, transparent 55%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              {renderBadgePill(secondary)}
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 flex flex-col gap-5">
+              <div
+                style={{ borderColor: secondary }}
+                className={`relative flex-1 min-h-0 ${photoRadius} overflow-hidden border-[5px] shadow-2xl bg-zinc-950`}
+              >
+                {renderPhoto()}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent z-[55]" />
+              </div>
+              <div>{renderHeadline("#ffffff", 50, "center")}</div>
+            </div>
+
+            <div className="pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 50. Dark Bento Listicle / Top-5 Highlights Card (ListChecks + 01 02 03)
+      case "dark-listicle-points":
+        return (
+          <div
+            style={surfaceStyle(primary)}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              <div
+                style={{ backgroundColor: secondary, color: getContrastText(secondary) }}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-[22px] font-black shadow-lg"
+              >
+                <ListChecks className="w-6 h-6" />
+                {project.categoryBadge || "মূল পয়েন্ট"}
+              </div>
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 flex flex-col justify-between gap-5">
+              <div className="h-[430px] rounded-3xl overflow-hidden border-[3px] border-white/20 bg-zinc-950 shadow-2xl">
+                {renderPhoto()}
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                {["০১", "০২", "০৩"].map((num) => (
+                  <div
+                    key={num}
+                    style={{ borderColor: `${secondary}55` }}
+                    className="rounded-xl bg-white/[0.05] border py-2 text-center text-[22px] font-black"
+                  >
+                    <span style={{ color: tpl.palette.highlight }}>{num}</span>
+                  </div>
+                ))}
+              </div>
+              <div>{renderHeadline("#ffffff", 46, "left")}</div>
+            </div>
+
+            <div className="pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 51. Authentic Minimalist Dark X / Twitter Thread Card
+      case "dark-social-tweet":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(circle at 80% 15%, ${secondary}32 0%, transparent 50%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+            }}
+            className="relative w-full h-full p-12 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              {renderBadgePill(secondary)}
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-auto rounded-[36px] bg-black/75 border border-white/15 p-10 shadow-2xl space-y-7 backdrop-blur-md">
+              <div className="flex items-center gap-5">
+                <div
+                  style={{ borderColor: secondary }}
+                  className="w-24 h-24 rounded-full overflow-hidden border-[3px] shrink-0 bg-zinc-900"
+                >
+                  {renderPhoto()}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 text-[32px] font-black text-white leading-tight">
+                    <span className="truncate">{project.quoteSpeaker || "লেখকের নাম"}</span>
+                    <CheckCircle2 className="w-7 h-7 text-sky-400 fill-sky-400/20 shrink-0" />
+                  </div>
+                  <div className="text-[22px] text-zinc-400 font-medium truncate">
+                    {project.quoteRole || "@author_bd"}
+                  </div>
+                </div>
+              </div>
+
+              <div className="py-2">{renderHeadline("#ffffff", 48, "left")}</div>
+
+              <div className="pt-5 border-t border-white/10 flex items-center justify-between text-[22px] text-zinc-400 font-semibold">
+                <div className="flex items-center gap-6">
+                  <span className="inline-flex items-center gap-2">
+                    <MessageCircle className="w-6 h-6" /> ২৪
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <Repeat2 className="w-6 h-6 text-emerald-400" /> ৯৮
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <Heart className="w-6 h-6 text-rose-500 fill-rose-500" /> ৪৮২
+                  </span>
+                </div>
+                <span>{project.dateText}</span>
+              </div>
+            </div>
+
+            <div className="pt-2">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 52. Dark Fintech Market & Exchange Rate Board (TrendingUp)
+      case "dark-market-ticker":
+        return (
+          <div
+            style={{
+              backgroundColor: primary,
+              backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)`,
+              backgroundSize: "42px 42px",
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              <div
+                style={{ backgroundColor: secondary, color: getContrastText(secondary) }}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-[22px] font-black shadow-lg"
+              >
+                <TrendingUp className="w-6 h-6" />
+                {project.categoryBadge || "বাজারদর আপডেট"}
+              </div>
+              {renderLogo(true)}
+            </div>
+
+            <div className="my-5 flex-1 min-h-0 flex flex-col gap-5">
+              <div
+                style={{ borderColor: `${secondary}88` }}
+                className={`flex-1 min-h-0 ${photoRadius} overflow-hidden border-[4px] bg-zinc-950 shadow-2xl`}
+              >
+                {renderPhoto()}
+              </div>
+              <div className="rounded-3xl bg-white/[0.06] border border-white/15 p-6">
+                {renderHeadline("#ffffff", 46, "left")}
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
+          </div>
+        );
+
+      // 53. Pinterest Dark Versus / Before & After Comparison Card
+      case "dark-versus-vs":
+        return (
+          <div
+            style={{
+              ...surfaceStyle(primary),
+              backgroundImage: `radial-gradient(circle at 50% 50%, ${secondary}35 0%, transparent 60%), ${surfaceStyle(primary).backgroundImage ?? "none"}`,
+            }}
+            className="relative w-full h-full p-10 flex flex-col justify-between overflow-hidden text-white"
+          >
+            <div className="flex items-center justify-between">
+              {renderBadgePill(secondary)}
+              {renderLogo(true)}
+            </div>
+
+            <div className="relative my-5 flex-1 min-h-0 grid grid-cols-12 gap-4 items-stretch">
+              <div className="col-span-6 rounded-3xl overflow-hidden border-[4px] border-white/25 bg-zinc-950 shadow-2xl">
+                {renderPhoto()}
+              </div>
+              <div
+                style={{
+                  background: `linear-gradient(160deg, ${secondary}30 0%, rgba(255,255,255,0.06) 100%)`,
+                  borderColor: `${secondary}88`,
+                }}
+                className="col-span-6 rounded-3xl border-[4px] p-7 flex flex-col justify-center"
+              >
+                <span style={{ color: tpl.palette.highlight }} className="text-[20px] font-black uppercase tracking-widest mb-3">
+                  আগে বনাম এখন
+                </span>
+                {renderHeadline("#ffffff", 42, "left")}
+              </div>
+              {/* Center VS Medallion */}
+              <div
+                style={{
+                  backgroundColor: secondary,
+                  color: getContrastText(secondary),
+                  boxShadow: `0 0 40px ${secondary}88`,
+                }}
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[65] w-20 h-20 rounded-full border-4 border-zinc-950 flex items-center justify-center text-[28px] font-black"
+              >
+                VS
+              </div>
             </div>
 
             <div className="pt-3 border-t border-white/15">{renderFooterBar(true)}</div>
